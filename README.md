@@ -45,6 +45,7 @@ For more useful documentation about Anylinux-AppImages, see the pages below:
 | [86Box](https://github.com/pkgforge-dev/86box-AppImage-Enhanced) |
 | [AAAAXY](https://github.com/pkgforge-dev/AAAAXY-AppImage-Enhanced) |
 | [Abaddon](https://github.com/pkgforge-dev/Abaddon-AppImage) |
+| [AB Download Manager](https://github.com/pkgforge-dev/ABDownloadManager-AppImage) |
 | [Adobe Flash Player](https://github.com/pkgforge-dev/Adobe-Flash-Player-AppImage) |
 | [Aerofoil](https://github.com/pkgforge-dev/Aerofoil-AppImage) |
 | [Akhenaten](https://github.com/pkgforge-dev/Akhenaten-AppImage) |
