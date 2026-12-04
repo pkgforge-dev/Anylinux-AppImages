@@ -349,6 +349,7 @@ For more useful documentation about Anylinux-AppImages, see the pages below:
 | [OpenXRay](https://github.com/pkgforge-dev/OpenXRay-AppImage) |
 | [OptiImage](https://github.com/pkgforge-dev/OptiImage-AppImage) |
 | [OrcaSlicer](https://github.com/pkgforge-dev/OrcaSlicer-AppImage-Enhanced) |
+| [osmin](https://github.com/pkgforge-dev/osmin-AppImage) |
 | [Oversteer](https://github.com/pkgforge-dev/Oversteer-AppImage) |
 | [Oxicord](https://github.com/pkgforge-dev/Oxicord-AppImage) |
 | [Paperboat](https://github.com/pkgforge-dev/Paperboat-AppImage-Enhanced) |
