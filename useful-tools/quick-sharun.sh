@@ -2440,7 +2440,8 @@ _add_check_ca_certs_hook() {
 	        #
 	        _host_cert=$CONFIGDIR/anylinux-ca/trust-anchors.pem
 	        mkdir -p "$CONFIGDIR"/anylinux-ca || :
-	        ln -sfn "$c" "$_host_cert" || :
+	        rm -f "$_host_cert" || :
+	        ln -sf "$c" "$_host_cert" || :
 	fi
 	QS_HOOK
 	_echo "* Added $hook"
@@ -2478,6 +2479,16 @@ _add_path_mapping_hardcoded_hook() {
 	_tmp_lib=""
 	_tmp_share=""
 
+	_symlink_in_tmp() {
+	        [ -n "$2" ] || return 0
+	        _symlink_src=$APPDIR/$1
+	        _symlink_dst=/tmp/$2
+	        if LC_ALL=C rm -f "$_symlink_dst" && LC_ALL=C ln -sf "$_symlink_src" "$_symlink_dst"; then
+	                return 0
+	        fi
+	        err_msg "WARNING! Failed to make important symlink at $_symlink_dst"
+	}
+
 	if [ ! -d /tmp ]; then
 	        err_msg "!!! WARNING WARNING WARNING WARNING WARNING WARNING !!!"
 	        err_msg "!!!                                                 !!!"
@@ -2490,15 +2501,9 @@ _add_path_mapping_hardcoded_hook() {
 	        err_msg "!!! WARNING WARNING WARNING WARNING WARNING WARNING !!!"
 	fi
 
-	if [ -n "$_tmp_bin" ]; then
-	        LC_ALL=C ln -sfn "$APPDIR"/bin /tmp/"$_tmp_bin" || :
-	fi
-	if [ -n "$_tmp_lib" ]; then
-	        LC_ALL=C ln -sfn "$APPDIR"/lib /tmp/"$_tmp_lib" || :
-	fi
-	if [ -n "$_tmp_share" ]; then
-	        LC_ALL=C ln -sfn "$APPDIR"/share /tmp/"$_tmp_share" || :
-	fi
+	_symlink_in_tmp bin   "$_tmp_bin"
+	_symlink_in_tmp lib   "$_tmp_lib"
+	_symlink_in_tmp share "$_tmp_share"
 	QS_HOOK
 	_echo "* Added $hook"
 }
@@ -4377,7 +4382,7 @@ _add_hooks_library() {
 	                        # we still need to share thumbnails cache
 	                        # since thubmanilers will place them at original location
 	                        if [ ! -L "$_cache_dir"/thumbnails ] && mkdir -p "$CACHEDIR"/thumbnails 2>/dev/null; then
-	                                ln -sfn "$CACHEDIR"/thumbnails "$_cache_dir"/thumbnails 2>/dev/null || :
+	                                ln -sf "$CACHEDIR"/thumbnails "$_cache_dir"/thumbnails 2>/dev/null || :
 	                        fi
 	                        ;;
 	        esac
