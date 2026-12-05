@@ -2479,15 +2479,49 @@ _add_path_mapping_hardcoded_hook() {
 	_tmp_lib=""
 	_tmp_share=""
 
-	_symlink_in_tmp() {
+	_symlink_in_tmp() (
 	        [ -n "$2" ] || return 0
 	        _symlink_src=$APPDIR/$1
 	        _symlink_dst=/tmp/$2
-	        if LC_ALL=C rm -f "$_symlink_dst" && LC_ALL=C ln -sf "$_symlink_src" "$_symlink_dst"; then
-	                return 0
+	        export LC_ALL=C
+	        if rm -f "$_symlink_dst"; then
+	                ln -sf "$_symlink_src" "$_symlink_dst" || :
+	        fi
+
+	        if [ -L "$_symlink_dst" ]; then
+	                # a dangling symlink can be left by another container or mount namespace
+	                if [ ! -e "$_symlink_dst" ]; then
+	                        err_msg "WARNING! $_symlink_dst is a dangling symlink, cannot verify it"
+	                        return 0
+	                elif ! is_cmd readlink; then
+	                        err_msg "WARNING! readlink is missing, cannot verify $_symlink_dst"
+	                        return 0
+	                elif ! _symlink_target=$(readlink "$_symlink_dst"); then
+	                        err_msg "WARNING! Failed to read the symlink $_symlink_dst"
+	                        return 0
+	                elif [ "$_symlink_target" != "$_symlink_src" ]; then
+	                        # the same location can have different spellings
+	                        _dir_a=$(cd -P -- "$_symlink_dst" 2>/dev/null && echo "$PWD") || :
+	                        _dir_b=$(cd -P -- "$_symlink_src" 2>/dev/null && echo "$PWD") || :
+	                        if [ -z "$_dir_a" ]; then
+	                                err_msg "WARNING! Cannot enter the symlink $_symlink_dst, cannot verify it"
+	                        elif [ "$_dir_a" != "$_dir_b" ]; then
+	                                # the symlink was read and points somewhere else, sus
+	                                err_msg "ERROR! $_symlink_dst points to $_symlink_target and not to $_symlink_src"
+	                                err_msg "Refusing to use unknown location"
+	                                exit 1
+	                        fi
+	                        return 0
+	                else
+	                        return 0
+	                fi
+	        elif [ -d "$_symlink_dst" ]; then
+	                err_msg "ERROR! $_symlink_dst exists and is a directory, not a symlink"
+	                err_msg "Refusing to use unknown location"
+	                exit 1
 	        fi
 	        err_msg "WARNING! Failed to make important symlink at $_symlink_dst"
-	}
+	)
 
 	if [ ! -d /tmp ]; then
 	        err_msg "!!! WARNING WARNING WARNING WARNING WARNING WARNING !!!"
