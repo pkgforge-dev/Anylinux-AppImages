@@ -2505,13 +2505,13 @@ _add_path_mapping_hardcoded_hook() {
 	                        # (symlinked $APPDIR or $TMPDIR), compare physical paths
 	                        _dir_a=$(cd -P -- "$_symlink_dst" 2>/dev/null && echo "$PWD") || :
 	                        _dir_b=$(cd -P -- "$_symlink_src" 2>/dev/null && echo "$PWD") || :
-	                        if [ -n "$_dir_a" ] && [ "$_dir_a" != "$_dir_b" ]; then
+	                        if [ -z "$_dir_a" ]; then
+	                                err_msg "WARNING! Cannot enter the symlink $_symlink_dst, cannot verify it"
+	                        elif [ "$_dir_a" != "$_dir_b" ]; then
 	                                # the symlink was read and points somewhere else, sus
 	                                err_msg "ERROR! $_symlink_dst points to $_symlink_target and not to $_symlink_src"
 	                                err_msg "Refusing to use unknown location"
 	                                exit 1
-	                        elif [ -z "$_dir_a" ]; then
-	                                err_msg "WARNING! Cannot enter the symlink $_symlink_dst, cannot verify it"
 	                        fi
 	                        return 0
 	                else
