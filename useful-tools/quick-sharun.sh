@@ -2494,6 +2494,11 @@ _add_path_mapping_hardcoded_hook() {
 	                        err_msg "WARNING! $_symlink_dst is a dangling symlink, cannot verify it"
 	                        return 0
 	                fi
+	                if [ -f "$_symlink_dst" ]; then
+	                        err_msg "ERROR! $_symlink_dst is a symlink to a file, not to a directory"
+	                        err_msg "Refusing to use unknown location"
+	                        exit 1
+	                fi
 	                # the same location can have different spellings
 	                _dir_a=$(cd -P -- "$_symlink_dst" 2>/dev/null && echo "$PWD") || :
 	                _dir_b=$(cd -P -- "$_symlink_src" 2>/dev/null && echo "$PWD") || :
