@@ -2510,8 +2510,8 @@ _add_path_mapping_hardcoded_hook() {
 	                        exit 1
 	                fi
 	                return 0
-	        elif [ -d "$_symlink_dst" ]; then
-	                err_msg "ERROR! $_symlink_dst exists and is a directory, not a symlink"
+	        elif [ -e "$_symlink_dst" ]; then
+	                err_msg "ERROR! $_symlink_dst exists and is not a symlink"
 	                err_msg "Refusing to use unknown location"
 	                exit 1
 	        fi
