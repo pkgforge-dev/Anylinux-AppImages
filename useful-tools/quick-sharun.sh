@@ -4301,7 +4301,7 @@ _add_apprun() {
 
 	if [ -f "$APPDIR"/AppRun.lib ]; then
 	        . "$APPDIR"/AppRun.lib
-	        for hook in $APPDIR/bin/*.hook; do
+	        for hook in "$APPDIR"/bin/*.hook; do
 	            [ -e "$hook" ] || continue
 	            . "$hook"
 	        done
