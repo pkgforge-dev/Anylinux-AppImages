@@ -2479,14 +2479,6 @@ _add_path_mapping_hardcoded_hook() {
 	_tmp_lib=""
 	_tmp_share=""
 
-	# compare the physical paths, the same location can have different
-	# spellings (symlinked $APPDIR, symlinked $TMPDIR, extract-and-run, etc)
-	_symlink_same_dir() (
-	        _same_a=$(cd -P -- "$1" 2>/dev/null && pwd -P) || return 1
-	        _same_b=$(cd -P -- "$2" 2>/dev/null && pwd -P) || return 1
-	        [ -n "$_same_a" ] && [ "$_same_a" = "$_same_b" ]
-	)
-
 	_symlink_in_tmp() (
 	        [ -n "$2" ] || return 0
 	        _symlink_src=$APPDIR/$1
@@ -2508,12 +2500,20 @@ _add_path_mapping_hardcoded_hook() {
 	                elif ! _symlink_target=$(readlink "$_symlink_dst"); then
 	                        err_msg "WARNING! Failed to read the symlink $_symlink_dst"
 	                        return 0
-	                elif [ "$_symlink_target" != "$_symlink_src" ] \
-	                  && ! _symlink_same_dir "$_symlink_dst" "$_symlink_src"; then
-	                        # the symlink was read and points somewhere else, suspicious
-	                        err_msg "ERROR! $_symlink_dst points to $_symlink_target and not to $_symlink_src"
-	                        err_msg "Refusing to use unknown location"
-	                        exit 1
+	                elif [ "$_symlink_target" != "$_symlink_src" ]; then
+	                        # the same location can have different spellings
+	                        # (symlinked $APPDIR or $TMPDIR), compare physical paths
+	                        _dir_a=$(cd -P -- "$_symlink_dst" 2>/dev/null && echo "$PWD") || :
+	                        _dir_b=$(cd -P -- "$_symlink_src" 2>/dev/null && echo "$PWD") || :
+	                        if [ -n "$_dir_a" ] && [ "$_dir_a" != "$_dir_b" ]; then
+	                                # the symlink was read and points somewhere else, sus
+	                                err_msg "ERROR! $_symlink_dst points to $_symlink_target and not to $_symlink_src"
+	                                err_msg "Refusing to use unknown location"
+	                                exit 1
+	                        elif [ -z "$_dir_a" ]; then
+	                                err_msg "WARNING! Cannot enter the symlink $_symlink_dst, cannot verify it"
+	                        fi
+	                        return 0
 	                else
 	                        return 0
 	                fi
