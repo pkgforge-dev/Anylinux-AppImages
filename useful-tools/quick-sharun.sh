@@ -2481,9 +2481,13 @@ _add_path_mapping_hardcoded_hook() {
 
 	_symlink_in_tmp() {
 	        [ -n "$2" ] || return 0
+	        _symlink_src=$APPDIR/$1
 	        _symlink_dst=/tmp/$2
 	        LC_ALL=C rm -f "$_symlink_dst" || :
-	        LC_ALL=C ln -sf "$APPDIR"/"$1" "$_symlink_dst" || :
+	        if LC_ALL=C ln -sf "$_symlink_src" "$_symlink_dst"; then
+	                return 0
+	        fi
+	        err_msg "WARNING! Failed to make important symlink at $_symlink_dst"
 	}
 
 	if [ ! -d /tmp ]; then
