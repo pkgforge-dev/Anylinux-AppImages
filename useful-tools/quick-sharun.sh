@@ -2489,8 +2489,7 @@ _add_path_mapping_hardcoded_hook() {
 	        fi
 
 	        if [ -L "$_symlink_dst" ]; then
-	                # a dangling symlink can be left by another container or mount
-	                # namespace, we can't read into it so it can't be verified
+	                # a dangling symlink can be left by another container or mount namespace
 	                if [ ! -e "$_symlink_dst" ]; then
 	                        err_msg "WARNING! $_symlink_dst is a dangling symlink, cannot verify it"
 	                        return 0
@@ -2502,7 +2501,6 @@ _add_path_mapping_hardcoded_hook() {
 	                        return 0
 	                elif [ "$_symlink_target" != "$_symlink_src" ]; then
 	                        # the same location can have different spellings
-	                        # (symlinked $APPDIR or $TMPDIR), compare physical paths
 	                        _dir_a=$(cd -P -- "$_symlink_dst" 2>/dev/null && echo "$PWD") || :
 	                        _dir_b=$(cd -P -- "$_symlink_src" 2>/dev/null && echo "$PWD") || :
 	                        if [ -z "$_dir_a" ]; then
