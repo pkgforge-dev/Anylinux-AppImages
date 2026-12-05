@@ -2493,28 +2493,19 @@ _add_path_mapping_hardcoded_hook() {
 	                if [ ! -e "$_symlink_dst" ]; then
 	                        err_msg "WARNING! $_symlink_dst is a dangling symlink, cannot verify it"
 	                        return 0
-	                elif ! is_cmd readlink; then
-	                        err_msg "WARNING! readlink is missing, cannot verify $_symlink_dst"
-	                        return 0
-	                elif ! _symlink_target=$(readlink "$_symlink_dst"); then
-	                        err_msg "WARNING! Failed to read the symlink $_symlink_dst"
-	                        return 0
-	                elif [ "$_symlink_target" != "$_symlink_src" ]; then
-	                        # the same location can have different spellings
-	                        _dir_a=$(cd -P -- "$_symlink_dst" 2>/dev/null && echo "$PWD") || :
-	                        _dir_b=$(cd -P -- "$_symlink_src" 2>/dev/null && echo "$PWD") || :
-	                        if [ -z "$_dir_a" ]; then
-	                                err_msg "WARNING! Cannot enter the symlink $_symlink_dst, cannot verify it"
-	                        elif [ "$_dir_a" != "$_dir_b" ]; then
-	                                # the symlink was read and points somewhere else, sus
-	                                err_msg "ERROR! $_symlink_dst points to $_symlink_target and not to $_symlink_src"
-	                                err_msg "Refusing to use unknown location"
-	                                exit 1
-	                        fi
-	                        return 0
-	                else
-	                        return 0
 	                fi
+	                # the same location can have different spellings
+	                _dir_a=$(cd -P -- "$_symlink_dst" 2>/dev/null && echo "$PWD") || :
+	                _dir_b=$(cd -P -- "$_symlink_src" 2>/dev/null && echo "$PWD") || :
+	                if [ -z "$_dir_a" ]; then
+	                        err_msg "WARNING! Cannot enter the symlink $_symlink_dst, cannot verify it"
+	                elif [ "$_dir_a" != "$_dir_b" ]; then
+	                        # the symlink was read and points somewhere else, sus
+	                        err_msg "ERROR! $_symlink_dst points to $_dir_a and not to $_symlink_src"
+	                        err_msg "Refusing to use unknown location"
+	                        exit 1
+	                fi
+	                return 0
 	        elif [ -d "$_symlink_dst" ]; then
 	                err_msg "ERROR! $_symlink_dst exists and is a directory, not a symlink"
 	                err_msg "Refusing to use unknown location"
