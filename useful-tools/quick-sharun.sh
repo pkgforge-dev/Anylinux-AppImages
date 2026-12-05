@@ -2440,9 +2440,7 @@ _add_check_ca_certs_hook() {
 	        #
 	        _host_cert=$CONFIGDIR/anylinux-ca/trust-anchors.pem
 	        mkdir -p "$CONFIGDIR"/anylinux-ca || :
-	        if [ -L "$_host_cert" ]; then
-	                rm -f "$_host_cert" || :
-	        fi
+	        rm -f "$_host_cert" || :
 	        ln -sf "$c" "$_host_cert" || :
 	fi
 	QS_HOOK
@@ -2484,9 +2482,7 @@ _add_path_mapping_hardcoded_hook() {
 	_symlink_in_tmp() {
 	        [ -n "$2" ] || return 0
 	        _symlink_dst=/tmp/$2
-	        if [ -L "$_symlink_dst" ]; then
-	                LC_ALL=C rm -f "$_symlink_dst" || :
-	        fi
+	        LC_ALL=C rm -f "$_symlink_dst" || :
 	        LC_ALL=C ln -sf "$APPDIR"/"$1" "$_symlink_dst" || :
 	}
 
