@@ -2493,8 +2493,7 @@ _add_path_mapping_hardcoded_hook() {
 	                if [ ! -e "$_symlink_dst" ]; then
 	                        err_msg "WARNING! $_symlink_dst is a dangling symlink, cannot verify it"
 	                        return 0
-	                fi
-	                if [ -f "$_symlink_dst" ]; then
+	                elif [ -f "$_symlink_dst" ]; then
 	                        err_msg "ERROR! $_symlink_dst is a symlink to a file, not to a directory"
 	                        err_msg "Refusing to use unknown location"
 	                        exit 1
