@@ -2647,7 +2647,7 @@ _add_fix_namespaces_hook() {
 	}
 
 	_check_userns() {
-	        unshare -Urm /bin/true
+	        unshare -Urm true
 	}
 
 	_is_apparmor() {
