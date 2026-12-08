@@ -304,6 +304,7 @@ For more useful documentation about Anylinux-AppImages, see the pages below:
 | [Namida](https://github.com/pkgforge-dev/Namida-AppImage) |
 | [NBlood](https://github.com/pkgforge-dev/NBlood-AppImage) |
 | [NeoChat](https://github.com/pkgforge-dev/NeoChat-AppImage) |
+| [Neovim](https://github.com/pkgforge-dev/Neovim-AppImage) |
 | [Nestopia](https://github.com/pkgforge-dev/Nestopia-AppImage) |
 | [NetHack-X11](https://github.com/pkgforge-dev/NetHack-X11-AppImage) |
 | [Neverball](https://github.com/pkgforge-dev/Neverball-AppImage) |
