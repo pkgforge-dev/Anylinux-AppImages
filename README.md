@@ -126,6 +126,7 @@ For more useful documentation about Anylinux-AppImages, see the pages below:
 | [Deepin Calculator](https://github.com/pkgforge-dev/Deepin-Calculator-AppImage) |
 | [Defold](https://github.com/pkgforge-dev/Defold-AppImage) |
 | [Denise](https://github.com/pkgforge-dev/Denise-AppImage) |
+| [describealaign](https://github.com/pkgforge-dev/describealaign-AppImage) |
 | [DesignCraft](https://github.com/pkgforge-dev/DesignCraft-AppImage) |
 | [DeSmuME](https://github.com/pkgforge-dev/DeSmuME-AppImage) |
 | [dethrace](https://github.com/pkgforge-dev/dethrace-AppImage) |
