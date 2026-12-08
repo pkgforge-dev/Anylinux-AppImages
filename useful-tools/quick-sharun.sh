@@ -5468,8 +5468,6 @@ fi
 
 _fix_electron_libc_nonsense
 _strip_bins_and_libs
-# directories must be deployed before the hardcoded path checks below,
-# those only look at the dirs that are already in the AppDir
 _deploy_directories
 _check_hardcoded_lib_dirs
 _check_hardcoded_data_dirs
