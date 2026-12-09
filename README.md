@@ -569,6 +569,7 @@ For more useful documentation about Anylinux-AppImages, see the pages below:
 | [GPU-T](https://github.com/lseurttyuu/GPU-T) |
 | [interstellar](https://github.com/interstellar-app/interstellar) |
 | [lba2-classic-community](https://github.com/LBALab/lba2-classic-community) |
+| [LibreSplit](https://github.com/LibreSplit/LibreSplit) |
 | [MangoJuice](https://github.com/radiolamp/mangojuice) |
 | [OpenTubeX](https://github.com/OpenTubeX/OpenTubeX) |
 | [PPSSPP](https://github.com/hrydgard/PPSSPP) |
