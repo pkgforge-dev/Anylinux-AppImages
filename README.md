@@ -557,20 +557,25 @@ For more useful documentation about Anylinux-AppImages, see the pages below:
 | --- |
 | [AM-GUI](https://github.com/Shikakiben/AM-GUI) |
 | [AppManager](https://github.com/kem-a/AppManager) |
+| [Blue Dove](https://github.com/pkgforge-apps/blue-dove) |
 | [Carpocalypse2](https://github.com/Link4Electronics/Carpocalypse2) |
 | [Citron Neo](https://github.com/citron-neo) |
 | [cli-chess](https://github.com/trevorbayless/cli-chess/) |
 | [Converseen](https://github.com/Faster3ck/Converseen) |
 | [CPU-X](https://github.com/TheTumultuousUnicornOfDarkness/CPU-X) |
 | [Eden](https://git.eden-emu.dev/eden-emu/eden) |
+| [Faugus Launcher](https://github.com/Faugus/faugus-launcher) |
 | [Goverlay](https://github.com/benjamimgois/goverlay) |
 | [GPU-T](https://github.com/lseurttyuu/GPU-T) |
 | [interstellar](https://github.com/interstellar-app/interstellar) |
 | [lba2-classic-community](https://github.com/LBALab/lba2-classic-community) |
+| [LibreSplit](https://github.com/LibreSplit/LibreSplit) |
+| [MangoJuice](https://github.com/radiolamp/mangojuice) |
 | [OpenTubeX](https://github.com/OpenTubeX/OpenTubeX) |
 | [PPSSPP](https://github.com/hrydgard/PPSSPP) |
 | [QDash](https://git.crueter.xyz/QFRC/QDash) |
 | [RSS Guard](https://github.com/martinrotter/rssguard) |
+| [ScarletNX](https://github.com/scarletnx/ScarletNX) |
 | [Stoat](https://github.com/stoatchat/for-desktop) |
 | [Vita3K](https://github.com/vita3k/vita3k) |
 | [VSCodium](https://github.com/VSCodium/vscodium) |
