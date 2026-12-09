@@ -30,6 +30,7 @@ If, after reading all of this, you still need to do something that contradicts t
 - Do NOT leave a real binary in `AppDir/bin` that was never passed to `quick-sharun` (for example by running it on a `/usr/bin/<name>` path that does not exist). Every binary in `bin` must go through `quick-sharun` so it is moved to `shared/bin` and replaced by the sharun hardlink, otherwise launch fails with "not found".
 - Do NOT patch or work around `/proc/self/exe` yourself. sharun already makes it point to `AppDir/bin/<name>`.
 - Do NOT use `uv` python or pyinstaller builds for python apps. Use Arch's `python` packages and `DEPLOY_PYTHON=1`. Pyinstaller binaries are not run with userland-execve and bundle their own Qt, ICU and GTK, which collide with ours.
+- Do NOT replace `quick-sharun --make-appimage` with AppImage/appimagetool, [that results bigger appimages that launch slower](https://github.com/pkgforge-dev/Anylinux-AppImages/blob/main/FAQ.md#why-dwarfs-instead-of-squashfs), the uruntime also offers important features like the ability to mount the appimage without `fusermount` via userns, fallback automatically to extract and run on systems where FUSE and userns are not possible, `--appimage-portable-share`, adding env variable via `$APPIMAGE.env` file and when the portable mode is in use, the uruntime sets env variables like `REAL_HOME`, `REAL_XDG_CONFIG_HOME`, etc. which let `anylinux.so` restore those variables to prevent child processes from inhering the appimage's `HOME` and `XDG_CONFIG_HOME`.
 
 ## Do not code AppImage exceptions into applications!
 
