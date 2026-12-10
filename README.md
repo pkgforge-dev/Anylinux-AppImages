@@ -564,7 +564,7 @@ For more useful documentation about Anylinux-AppImages, see the pages below:
 | [CPU-X](https://github.com/TheTumultuousUnicornOfDarkness/CPU-X) |
 | [Eden](https://git.eden-emu.dev/eden-emu/eden) |
 | [Faugus Launcher](https://github.com/Faugus/faugus-launcher) |
-| [fooyin](https://github.com/pkgforge-dev/fooyin-AppImage) |
+| [fooyin](https://github.com/fooyin/fooyin) |
 | [Goverlay](https://github.com/benjamimgois/goverlay) |
 | [GPU-T](https://github.com/lseurttyuu/GPU-T) |
 | [interstellar](https://github.com/interstellar-app/interstellar) |
