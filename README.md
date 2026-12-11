@@ -182,7 +182,6 @@ For more useful documentation about Anylinux-AppImages, see the pages below:
 | [foobar2000](https://github.com/pkgforge-dev/foobar2000-AppImage) |
 | [Foobillard++](https://github.com/pkgforge-dev/Foobillardpp-AppImage) |
 | [foot](https://github.com/pkgforge-dev/foot-AppImage) |
-| [fooyin](https://github.com/pkgforge-dev/fooyin-AppImage) |
 | [freac](https://github.com/pkgforge-dev/freac-AppImage-Enhanced) |
 | [FreeTube](https://github.com/pkgforge-dev/FreeTube-Appimage-Enhanced) |
 | [Fretboard](https://github.com/pkgforge-dev/Fretboard-AppImage) |
@@ -565,6 +564,7 @@ For more useful documentation about Anylinux-AppImages, see the pages below:
 | [CPU-X](https://github.com/TheTumultuousUnicornOfDarkness/CPU-X) |
 | [Eden](https://git.eden-emu.dev/eden-emu/eden) |
 | [Faugus Launcher](https://github.com/Faugus/faugus-launcher) |
+| [fooyin](https://github.com/fooyin/fooyin) |
 | [Goverlay](https://github.com/benjamimgois/goverlay) |
 | [GPU-T](https://github.com/lseurttyuu/GPU-T) |
 | [interstellar](https://github.com/interstellar-app/interstellar) |
