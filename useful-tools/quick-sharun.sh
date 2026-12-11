@@ -3137,21 +3137,33 @@ _add_vulkan_check_hook() {
 	export XDG_DATA_DIRS
 
 	_nvidia_check() (
-	        # wtf makes this file? I cannot find any info related to it!
-	        nonsense=/usr/share/vulkan/icd.d/nvidia_icd.json_inactive
-	        if [ -f "$nonsense" ]; then
-	                err_msg ""
-	                err_msg "WARNING: Nvidia vulkan driver disabled by '$nonsense'"
-	                err_msg ""
-	                return 1
-	        fi
-
 	        # debian likes to split the nvidia driver into several packages
 	        # so there is a lot of people that only have the nvidia opengl driver installed
 	        # that then come complain that X vulkan app does not work because there is
 	        # no nvidia vulkan driver installed on their system.
-	        set -- /usr/share/glvnd/egl_vendor.d/10_nvidia.json /usr/share/vulkan/icd.d/*nvidia*.json
-	        if [ -f "$1" ] && [ ! -f "$2" ]; then
+	        _nv_vkicd=""
+	        _nv_glicd=/usr/share/glvnd/egl_vendor.d/10_nvidia.json
+	        set -- \
+	                /etc/vulkan/icd.d/*nvidia*.json             \
+	                /usr/local/share/vulkan/icd.d/*nvidia*.json \
+	                /usr/share/vulkan/icd.d/*nvidia*.json
+	        for f do
+	                [ -f "$f" ] || continue
+	                _nv_vkicd=$f
+	                break
+	        done
+
+	        # wtf makes this file? I cannot find any info related to it!
+	        for f do
+	                if [ -f "$f"_inactive ]; then
+	                        err_msg ""
+	                        err_msg "WARNING: Nvidia vulkan driver disabled by '$nonsense'"
+	                        err_msg ""
+	                        return 1
+	                fi
+	        done
+
+	        if [ -f "$_nv_glicd" ] && [ ! -f "$_nv_vkicd" ]; then
 	                err_msg ""
 	                err_msg "============================================================"
 	                err_msg ""
@@ -3167,7 +3179,7 @@ _add_vulkan_check_hook() {
 	                err_msg ""
 	                err_msg "============================================================"
 	                err_msg ""
-	        elif [ -f "$1" ] || [ -f "$2" ]; then
+	        elif [ -f "$_nv_glicd" ] || [ -f "$_nv_vkicd" ]; then
 	                return 0
 	        fi
 	        return 1
