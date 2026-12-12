@@ -3144,23 +3144,22 @@ _add_vulkan_check_hook() {
 	        _nv_vkicd=""
 	        _nv_glicd=/usr/share/glvnd/egl_vendor.d/10_nvidia.json
 	        set -- \
-	                /etc/vulkan/icd.d/*nvidia*.json             \
-	                /usr/local/share/vulkan/icd.d/*nvidia*.json \
-	                /usr/share/vulkan/icd.d/*nvidia*.json
+	                /etc/vulkan/icd.d/*nvidia*.json*             \
+	                /usr/local/share/vulkan/icd.d/*nvidia*.json* \
+	                /usr/share/vulkan/icd.d/*nvidia*.json*
 	        for f do
 	                [ -f "$f" ] || continue
-	                _nv_vkicd=$f
-	                break
-	        done
-
-	        # wtf makes this file? I cannot find any info related to it!
-	        for f do
-	                if [ -f "$f"_inactive ]; then
-	                        err_msg ""
-	                        err_msg "WARNING: Nvidia vulkan driver disabled by '$nonsense'"
-	                        err_msg ""
-	                        return 1
-	                fi
+	                case "$f" in
+	                        *_inactive)
+	                                err_msg ""
+	                                err_msg "WARNING: Nvidia vulkan driver disabled by '$f'"
+	                                err_msg ""
+	                                return 1
+	                                ;;
+	                        *)
+	                                _nv_vkicd=$f
+	                                break
+	                                ;;
 	        done
 
 	        if [ -f "$_nv_glicd" ] && [ ! -f "$_nv_vkicd" ]; then
