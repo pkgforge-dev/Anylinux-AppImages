@@ -3160,6 +3160,7 @@ _add_vulkan_check_hook() {
 	                                _nv_vkicd=$f
 	                                break
 	                                ;;
+	                esac
 	        done
 
 	        if [ -f "$_nv_glicd" ] && [ ! -f "$_nv_vkicd" ]; then
