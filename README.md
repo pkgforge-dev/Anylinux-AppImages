@@ -300,7 +300,6 @@ For more useful documentation about Anylinux-AppImages, see the pages below:
 | [Mousai](https://github.com/pkgforge-dev/Mousai-AppImage) |
 | [mpv](https://github.com/pkgforge-dev/mpv-AppImage) |
 | [Myth II](https://github.com/pkgforge-dev/Myth-II-AppImage) |
-| [Namida](https://github.com/pkgforge-dev/Namida-AppImage) |
 | [NBlood](https://github.com/pkgforge-dev/NBlood-AppImage) |
 | [NeoChat](https://github.com/pkgforge-dev/NeoChat-AppImage) |
 | [Neovim](https://github.com/pkgforge-dev/Neovim-AppImage) |
@@ -570,7 +569,9 @@ For more useful documentation about Anylinux-AppImages, see the pages below:
 | [interstellar](https://github.com/interstellar-app/interstellar) |
 | [lba2-classic-community](https://github.com/LBALab/lba2-classic-community) |
 | [LibreSplit](https://github.com/LibreSplit/LibreSplit) |
+| [Luma](https://github.com/frida/luma) |
 | [MangoJuice](https://github.com/radiolamp/mangojuice) |
+| [Namida](https://github.com/namidaco/namida) |
 | [OpenTubeX](https://github.com/OpenTubeX/OpenTubeX) |
 | [PPSSPP](https://github.com/hrydgard/PPSSPP) |
 | [QDash](https://git.crueter.xyz/QFRC/QDash) |
