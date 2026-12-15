@@ -4401,6 +4401,8 @@ _add_hooks_library() {
 	cat <<-'EOF' > "$f"
 	#!/bin/sh
 
+	HOME=${HOME:-$(getent passwd "$APPIMAGE_UID" | cut -d':' -f6 )} || :
+
 	BINDIR=${XDG_BIN_HOME:-~/.local/bin}
 	DATADIR=${XDG_DATA_HOME:-~/.local/share}
 	CONFIGDIR=${XDG_CONFIG_HOME:-~/.config}
