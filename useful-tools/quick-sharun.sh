@@ -4401,7 +4401,7 @@ _add_hooks_library() {
 	cat <<-'EOF' > "$f"
 	#!/bin/sh
 
-	HOME=${HOME:-$(getent passwd "$APPIMAGE_UID" | cut -d':' -f6 )} || :
+	HOME=${HOME:-$(awk -F: -v u="$APPIMAGE_UID" '$3 == u { print $6; exit }' /etc/passwd)} || :
 
 	BINDIR=${XDG_BIN_HOME:-~/.local/bin}
 	DATADIR=${XDG_DATA_HOME:-~/.local/share}
