@@ -1276,20 +1276,37 @@ _make_deployment_array() {
 				$ADD_DIR
 				$WEBKIT2GTK_DIR
 			"
-		fi
-
-		if [ "$DEPLOY_GLIB_NETWORKING" = 1 ]; then
-			_echo "* Deploying Glib-Networking"
-			DEPLOY_P11KIT=${DEPLOY_P11KIT:-1}
-			set -- "$@" \
-				"$LIB_DIR"/gio/modules/libgiognutls.so   \
-				"$LIB_DIR"/gio/modules/libgiolibproxy.so \
-				"$LIB_DIR"/gio/modules/libgiognomeproxy.so
+			# Only bundle hyphen dictionaries when the dir has files.
+			# If no dictionaries are being bundled, better attempt to use
+			# the host's dictionaries than always disable hyphenation.
+			if [ -n "$(find /usr/share/hyphen/* -print -quit 2>/dev/null)" ]; then
+				ADD_DIR="
+					$ADD_DIR
+					/usr/share/hyphen
+				"
+			else
+				_err_msg "------------------------------------------------------------"
+				_err_msg "WARNING: WebKit is being deployed without hyphen directories!"
+				_err_msg "WebKit is hardcoded to read /usr/share/hyphen and does not"
+				_err_msg "read XDG_DATA_DIRS! Be aware hyphenation will not work"
+				_err_msg "correctly on every distro as a result."
+				_err_msg "Please install the hyphen directory packages you wish to deploy,"
+				_err_msg "this way they will be deployed along with WebKit."
+				_err_msg "------------------------------------------------------------"
+			fi
 		fi
 
 		if [ "$DEPLOY_SYS_PYTHON" = 1 ]; then
 			set -- "$@" "$LIB_DIR"/libgirepository*.so*
 		fi
+	fi
+	if [ "$DEPLOY_GLIB_NETWORKING" = 1 ]; then
+		_echo "* Deploying Glib-Networking"
+		DEPLOY_P11KIT=${DEPLOY_P11KIT:-1}
+		set -- "$@" \
+			"$LIB_DIR"/gio/modules/libgiognutls.so   \
+			"$LIB_DIR"/gio/modules/libgiolibproxy.so \
+			"$LIB_DIR"/gio/modules/libgiognomeproxy.so
 	fi
 	if [ "$DEPLOY_GDK" = 1 ]; then
 		_echo "* Deploying gdk-pixbuf"
@@ -5507,6 +5524,20 @@ for bin do
 		_echo "* Set interpreter to /tmp/.ld-sharun.so.67 for $bin"
 	fi
 done
+
+# If no hyphen dictionaries are being bundled, keep the host's
+# /usr/share/hyphen lookup intact even if /usr/share gets patched away
+# from WebKit: better attempt to use the host's dictionaries than
+# always disable hyphenation.
+if [ ! -d "$APPDIR"/share/hyphen ]; then
+	for lib in "$DST_LIB_DIR"/libwebkit*gtk-*.so*; do
+		[ -f "$lib" ] || continue
+		lib=$(readlink -f "$lib") || continue
+		if grep -aqF "/tmp/$_tmp_share/hyphen" "$lib"; then
+			sed -i -e "s|/tmp/$_tmp_share/hyphen|/usr/share/hyphen|g" "$lib"
+		fi
+	done
+fi
 
 echo ""
 _echo "------------------------------------------------------------"
