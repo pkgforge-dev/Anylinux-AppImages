@@ -931,6 +931,14 @@ _determine_what_to_deploy() {
 					_webkit_dir=${_webkit_dir%.so*} # strip .so
 					WEBKIT2GTK_DIR=${WEBKIT2GTK_DIR:-${lib%/*}/$_webkit_dir}
 					;;
+				*libWPEWebKit-*.so*)
+					DEPLOY_WPEWEBKIT=${DEPLOY_WPEWEBKIT:-1}
+					_wpe_ver=${lib##*/}
+					_wpe_ver=${_wpe_ver#libWPEWebKit-}
+					_wpe_ver=${_wpe_ver%%.so*}
+					WPEWEBKIT_DIR=${WPEWEBKIT_DIR:-${lib%/*}/wpe-webkit-$_wpe_ver}
+					WPEWEBKIT_SHARE_DIR=${WPEWEBKIT_SHARE_DIR:-/usr/share/wpe-webkit-$_wpe_ver}
+					;;
 				*libsoup-*.so*)
 					DEPLOY_GLIB_NETWORKING=${DEPLOY_GLIB_NETWORKING:-1}
 					;;
@@ -1262,11 +1270,7 @@ _make_deployment_array() {
 
 		if [ "$DEPLOY_WEBKIT2GTK" = 1 ]; then
 			_echo "* Deploying webkit2gtk"
-			DEPLOY_OPENGL=${DEPLOY_OPENGL:-1}
-			DEPLOY_P11KIT=${DEPLOY_P11KIT:-1}
-			DEPLOY_GLIB_NETWORKING=${DEPLOY_GLIB_NETWORKING:-1}
-			if b=$(command -v bwrap);  then set -- "$@" "$b"; fi
-			if b=$(command -v xdg-dbus-proxy);  then set -- "$@" "$b"; fi
+			_DEPLOY_WEBKIT=1
 			if [ ! -d "$WEBKIT2GTK_DIR" ]; then
 				_err_msg "Unable to find $WEBKIT2GTK_DIR directory"
 				_err_msg "Please set the WEBKIT2GTK_DIR variable to its location"
@@ -1276,28 +1280,57 @@ _make_deployment_array() {
 				$ADD_DIR
 				$WEBKIT2GTK_DIR
 			"
-			# Only bundle hyphen dictionaries when the dir has files.
-			# If no dictionaries are being bundled, better attempt to use
-			# the host's dictionaries than always disable hyphenation.
-			if [ -n "$(find /usr/share/hyphen/* -print -quit 2>/dev/null)" ]; then
-				ADD_DIR="
-					$ADD_DIR
-					/usr/share/hyphen
-				"
-			else
-				_err_msg "------------------------------------------------------------"
-				_err_msg "WARNING: WebKit is being deployed without hyphen directories!"
-				_err_msg "WebKit is hardcoded to read /usr/share/hyphen and does not"
-				_err_msg "read XDG_DATA_DIRS! Be aware hyphenation will not work"
-				_err_msg "correctly on every distro as a result."
-				_err_msg "Please install the hyphen directory packages you wish to deploy,"
-				_err_msg "this way they will be deployed along with WebKit."
-				_err_msg "------------------------------------------------------------"
-			fi
 		fi
 
 		if [ "$DEPLOY_SYS_PYTHON" = 1 ]; then
 			set -- "$@" "$LIB_DIR"/libgirepository*.so*
+		fi
+	fi
+	if [ "$DEPLOY_WPEWEBKIT" = 1 ]; then
+		_echo "* Deploying WPE WebKit"
+		_DEPLOY_WEBKIT=1
+		if [ ! -d "$WPEWEBKIT_DIR" ]; then
+			_err_msg "Unable to find $WPEWEBKIT_DIR directory"
+			_err_msg "Please set the WPEWEBKIT_DIR variable to its location"
+			exit 1
+		fi
+		ADD_DIR="
+			$ADD_DIR
+			$WPEWEBKIT_DIR
+		"
+		if [ -d "$WPEWEBKIT_SHARE_DIR" ]; then
+			ADD_DIR="
+				$ADD_DIR
+				$WPEWEBKIT_SHARE_DIR
+			"
+			_wpe_share=${WPEWEBKIT_SHARE_DIR##*/}
+			echo "WEBKIT_INSPECTOR_RESOURCES_PATH=\${SHARUN_DIR}/share/$_wpe_share" >> "$APPENV"
+		fi
+	fi
+	# shared deployment steps between webkit2gtk and wpewebkit
+	if [ "$_DEPLOY_WEBKIT" = 1 ]; then
+		DEPLOY_OPENGL=${DEPLOY_OPENGL:-1}
+		DEPLOY_P11KIT=${DEPLOY_P11KIT:-1}
+		DEPLOY_GLIB_NETWORKING=${DEPLOY_GLIB_NETWORKING:-1}
+		if b=$(command -v bwrap); then set -- "$@" "$b"; fi
+		if b=$(command -v xdg-dbus-proxy); then set -- "$@" "$b"; fi
+		# Only bundle hyphen dictionaries when the dir has files.
+		# If no dictionaries are being bundled, better attempt to use
+		# the host's dictionaries than always disable hyphenation.
+		if [ -n "$(find /usr/share/hyphen/* -print -quit 2>/dev/null)" ]; then
+			ADD_DIR="
+				$ADD_DIR
+				/usr/share/hyphen
+			"
+		else
+			_err_msg "------------------------------------------------------------"
+			_err_msg "WARNING: WebKit is being deployed without hyphen directories!"
+			_err_msg "WebKit is hardcoded to read /usr/share/hyphen and does not"
+			_err_msg "read XDG_DATA_DIRS! Be aware hyphenation will not work"
+			_err_msg "correctly on every distro as a result."
+			_err_msg "Please install the hyphen directory packages you wish to deploy,"
+			_err_msg "this way they will be deployed along with WebKit."
+			_err_msg "------------------------------------------------------------"
 		fi
 	fi
 	if [ "$DEPLOY_GLIB_NETWORKING" = 1 ]; then
@@ -5455,7 +5488,7 @@ for lib do case "$lib" in
 			_echo "Copied over mangohud layer and patched mangohud"
 		fi
 		;;
-	*/libwebkit*gtk-*.so*)
+	*/libwebkit*gtk-*.so*|*/libWPEWebKit-*.so*)
 		_add_bwrap_wrapper
 		_patch_away_usr_lib_dir "$lib" || :
 		_patch_away_usr_bin_dir "$lib" || :
@@ -5530,7 +5563,8 @@ done
 # from WebKit: better attempt to use the host's dictionaries than
 # always disable hyphenation.
 if [ ! -d "$APPDIR"/share/hyphen ]; then
-	for lib in "$DST_LIB_DIR"/libwebkit*gtk-*.so*; do
+	for lib in "$DST_LIB_DIR"/libwebkit*gtk-*.so* \
+	  "$DST_LIB_DIR"/libWPEWebKit-*.so*; do
 		[ -f "$lib" ] || continue
 		lib=$(readlink -f "$lib") || continue
 		if grep -aqF "/tmp/$_tmp_share/hyphen" "$lib"; then
