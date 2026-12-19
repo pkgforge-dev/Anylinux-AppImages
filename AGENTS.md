@@ -101,3 +101,12 @@ If, after reading all of this, you still need to do something that contradicts t
 - Do NOT silence the `quick-sharun` output with `>/dev/null 2>&1`. The log is needed to troubleshoot.
 - Do NOT delete the comments and layout of the template `get-dependencies.sh` / `make-appimage.sh`. Keep the diff against the template as small as possible, comment out unused code instead.
 
+## Using the template AppImage
+
+If you are packaging an application using the [template repository](https://github.com/pkgforge-dev/TEMPLATE-AppImage)
+
+- Try to keep the diff as minimal as possible, avoid adding comments in code unless absolutely needed, avoid removing existing comments from the template.
+- `get-dependencies.sh` is where you prepare all the dependencies before deployment.
+- Do NOT download or build stuff in `make-appimage.sh`!
+- Do NOT add code for nightly releases unless you were explicitly requested to do so.
+- See some good examples of the template being used: [1](https://github.com/pkgforge-dev/alacritty-AppImage) [2](https://github.com/pkgforge-dev/Dolphin-emu-AppImage) [3](https://github.com/pkgforge-dev/mpv-AppImage) [4](https://github.com/pkgforge-dev/ChiPass-AppImage) [5](https://github.com/pkgforge-dev/WhatSie-AppImage)
