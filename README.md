@@ -195,6 +195,7 @@ For more useful documentation about Anylinux-AppImages, see the pages below:
 | [Gear Lever](https://github.com/pkgforge-dev/Gear-Lever-AppImage) |
 | [Gearboy](https://github.com/pkgforge-dev/Gearboy-AppImage) |
 | [Gearcoleco](https://github.com/pkgforge-dev/Gearcoleco-AppImage) |
+| [Geardox](https://github.com/pkgforge-dev/Geardox-AppImage) |
 | [Geargrafx](https://github.com/pkgforge-dev/Geargrafx-AppImage) |
 | [Gearlynx](https://github.com/pkgforge-dev/Gearlynx-AppImage) |
 | [Gearsystem](https://github.com/pkgforge-dev/Gearsystem-AppImage) |
