@@ -3968,20 +3968,13 @@ _check_window_class() {
 	fi
 
 	if [ -z "$STARTUPWMCLASS" ]; then
+		STARTUPWMCLASS=${1##*/}
+		STARTUPWMCLASS=${STARTUPWMCLASS%.desktop}
 		_err_msg "WARNING: '$1' is missing StartupWMClass!"
-		_err_msg "We will fix it using the name of the binary but this"
-		_err_msg "may be wrong so please add the correct value if so"
-		_err_msg "set STARTUPWMCLASS so I can set that instead"
-		bin="$(awk -F'=| ' '/^Exec=/{print $2; exit}' "$1")"
-		bin=${bin##*/}
-		if [ -z "$bin" ]; then
-			_err_msg "ERROR: Unable to determine name of binary"
-			exit 1
-		fi
+		_err_msg "Using '$STARTUPWMCLASS', set STARTUPWMCLASS to override"
 	fi
 
-	class=${STARTUPWMCLASS:-$bin}
-	sed -i -e "/\[Desktop Entry\]/a\StartupWMClass=$class" "$1"
+	sed -i -e "/\[Desktop Entry\]/a\StartupWMClass=$STARTUPWMCLASS" "$1"
 }
 
 _add_bwrap_wrapper() {
