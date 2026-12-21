@@ -417,6 +417,7 @@ For more useful documentation about Anylinux-AppImages, see the pages below:
 | [rofi](https://github.com/pkgforge-dev/rofi-AppImage) |
 | [ROLLER](https://github.com/pkgforge-dev/ROLLER-AppImage) |
 | [rquickshare](https://github.com/pkgforge-dev/rquickshare-AppImage-Enhanced) |
+| [RSCode](https://github.com/pkgforge-dev/rscode-appimage) |
 | [RSDKv3](https://github.com/pkgforge-dev/RSDKv3-AppImage) |
 | [RSDKv4](https://github.com/pkgforge-dev/RSDKv4-AppImage) |
 | [Ruffle](https://github.com/pkgforge-dev/Ruffle-AppImage) |
