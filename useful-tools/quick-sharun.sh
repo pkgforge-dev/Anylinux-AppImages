@@ -3725,6 +3725,7 @@ _deploy_datadirs() {
 					libthai     |\
 					locale      |\
 					man         |\
+					metainfo    |\
 					misc        |\
 					mime        |\
 					model       |\
