@@ -570,6 +570,7 @@ For more useful documentation about Anylinux-AppImages, see the pages below:
 | [Goverlay](https://github.com/benjamimgois/goverlay) |
 | [GPU-T](https://github.com/lseurttyuu/GPU-T) |
 | [interstellar](https://github.com/interstellar-app/interstellar) |
+| [JPEXS Decompiler](https://github.com/jindrapetrik/jpexs-decompiler) |
 | [lba2-classic-community](https://github.com/LBALab/lba2-classic-community) |
 | [LibreSplit](https://github.com/LibreSplit/LibreSplit) |
 | [Luma](https://github.com/frida/luma) |
