@@ -570,6 +570,7 @@ For more useful documentation about Anylinux-AppImages, see the pages below:
 | [Goverlay](https://github.com/benjamimgois/goverlay) |
 | [GPU-T](https://github.com/lseurttyuu/GPU-T) |
 | [interstellar](https://github.com/interstellar-app/interstellar) |
+| [Kiwi Weather](https://github.com/kem-a/kiwi-weather) |
 | [lba2-classic-community](https://github.com/LBALab/lba2-classic-community) |
 | [LibreSplit](https://github.com/LibreSplit/LibreSplit) |
 | [Luma](https://github.com/frida/luma) |
@@ -581,6 +582,7 @@ For more useful documentation about Anylinux-AppImages, see the pages below:
 | [RSS Guard](https://github.com/martinrotter/rssguard) |
 | [ScarletNX](https://github.com/scarletnx/ScarletNX) |
 | [Stoat](https://github.com/stoatchat/for-desktop) |
+| [Switchcraft](https://github.com/kem-a/switchcraft) |
 | [Vita3K](https://github.com/vita3k/vita3k) |
 | [VSCodium](https://github.com/VSCodium/vscodium) |
 | [ZapZap](https://github.com/rafatosta/zapzap) |
