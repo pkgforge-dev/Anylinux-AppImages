@@ -520,6 +520,7 @@ For more useful documentation about Anylinux-AppImages, see the pages below:
 | [Webamp-Desktop](https://github.com/pkgforge-dev/Webamp-Desktop-AppImage-Enhanced) |
 | [Webcamoid](https://github.com/pkgforge-dev/Webcamoid-AppImage) |
 | [WebCord](https://github.com/pkgforge-dev/WebCord-AppImage-Enhanced) |
+| [WeChat](https://github.com/pkgforge-dev/WeChat-AppImage) |
 | [WhatsDesk](https://github.com/pkgforge-dev/WhatsDesk-AppImage) |
 | [WhatSie](https://github.com/pkgforge-dev/WhatSie-AppImage) |
 | [wine](https://github.com/pkgforge-dev/wine-AppImage) |
