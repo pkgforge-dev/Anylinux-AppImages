@@ -191,6 +191,8 @@ Our AppImages use DwarFS, so older images without the metadata sidecar fail with
 
 **None of this is needed for our appimages, they run directly in NixOS, so all you have to do is disable `appimage-run`.**
 
+**UPDATE**, now the stub `AppRun` in the sidecar has been updated to run `exec "$APPIMAGE"` which `appimage-run` sets the env variable correctly when mounting the squashfs payload and the app launches anyway.
+
 # Why is there no `usr` directory in the AppImages?
 
 Because it causes more issues than it solves.
