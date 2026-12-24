@@ -298,6 +298,7 @@ For more useful documentation about Anylinux-AppImages, see the pages below:
 | [mGBA](https://github.com/pkgforge-dev/mGBA-AppImage-Enhanced) |
 | [Mini-vMac](https://github.com/pkgforge-dev/Mini-vMac-AppImage) |
 | [Mixxx](https://github.com/pkgforge-dev/Mixxx-AppImage) |
+| [Monstar](https://github.com/pkgforge-dev/Monstar-AppImage) |
 | [Mousai](https://github.com/pkgforge-dev/Mousai-AppImage) |
 | [mpv](https://github.com/pkgforge-dev/mpv-AppImage) |
 | [Myth II](https://github.com/pkgforge-dev/Myth-II-AppImage) |
