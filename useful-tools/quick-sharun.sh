@@ -67,6 +67,7 @@ CROSS_LIBC_DLOPEN=${CROSS_LIBC_DLOPEN:-1}
 
 STRACE_MODE=${STRACE_MODE:-1}
 STRACE_TIME=${STRACE_TIME:-5}
+SCAN_COMMON_DLOPEN_LIBS=${SCAN_COMMON_DLOPEN_LIBS:-1}
 
 DEPENDENCIES="
 	awk
@@ -428,6 +429,11 @@ _help_msg() {
 	                     during strace mode. By default ALL given binaries
 	                     are traced. Use this to trace only specific binaries.
 	  STRACE_FLAGS     Arguments passed to STRACE_BINARY.
+	  SCAN_COMMON_DLOPEN_LIBS
+	                     Set to 1 to scan ELF executables for common dlopened
+	                     libraries not listed in DT_NEEDED (OpenGL, Vulkan,
+	                     Wayland/X11, PulseAudio, GLib) and deploy them.
+	                     Enabled by default, set to 0 to disable.
 	  PATH_MAPPING    Configures and preloads pathmap.
 	                    Set this variable if the application is hardcoded to look
 	                    into /usr and similar locations, example:
@@ -823,6 +829,34 @@ _is_dotnet_single_file_self_contained_binary() {
 	grep -aq -m 1 'DOTNET_BUNDLE_EXTRACT_BASE_DIR' "$1"
 }
 
+# Libraries loaded by name are not in DT_NEEDED, so ldd misses them and the
+# Xvfb trace only sees the code paths the app reaches. Scan for common
+# dlopened sonames instead of relying on either.
+_scan_common_dlopen_libs() {
+	libs=$(grep -aoE 'lib[A-Za-z0-9_+-]+\.so(\.[0-9]+)*' "$1" 2>/dev/null | sort -u) || :
+	[ -n "$libs" ] || return 0
+
+	for l in $libs; do
+		case "$l" in
+			libGL*.so*|libEGL*.so*)
+				DEPLOY_OPENGL=${DEPLOY_OPENGL:-1}
+				;;
+			libvulkan.so*)
+				DEPLOY_VULKAN=${DEPLOY_VULKAN:-1}
+				;;
+			libX11.so*|libxcb.so*|libwayland-client.so*|libxkbcommon*.so*)
+				DEPLOY_COMMON_LIBS=${DEPLOY_COMMON_LIBS:-1}
+				;;
+			libpulse.so*)
+				DEPLOY_PULSE=${DEPLOY_PULSE:-1}
+				;;
+			libglib-2.0.so*)
+				DEPLOY_GLIB=${DEPLOY_GLIB:-1}
+				;;
+		esac
+	done
+}
+
 _determine_what_to_deploy() {
 	for bin do
 		# ignore flags
@@ -843,18 +877,13 @@ _determine_what_to_deploy() {
 				$bin
 			"
 		elif [ -x "$bin" ]; then
-			# some apps may dlopen pulseaudio instead of linking directly
-			if grep -aoq -m 1 'libpulse.so' "$bin"; then
-				DEPLOY_PULSE=${DEPLOY_PULSE:-1}
-			fi
-			# the same goes for glib, which must never be deployed alone
-			if grep -aoq -m 1 'libglib-2.0.so' "$bin"; then
-				DEPLOY_GLIB=${DEPLOY_GLIB:-1}
-			fi
 			if grep -aoq -m 1 'disable-gpu-sandbox' "$bin" \
 			  && grep -aoq -m 1 'no-zygote-sandbox' "$bin"; then
 				DEPLOY_ELECTRON=${DEPLOY_ELECTRON:-1}
 				ELECTRON_BIN=$(readlink -f "$bin")
+			fi
+			if [ "$SCAN_COMMON_DLOPEN_LIBS" = 1 ] && _is_elf "$bin"; then
+				_scan_common_dlopen_libs "$bin"
 			fi
 		fi
 
