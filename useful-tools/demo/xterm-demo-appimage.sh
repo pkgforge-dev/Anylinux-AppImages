@@ -28,7 +28,7 @@ pacman -Syu --noconfirm \
 
 echo "Bundling AppImage..."
 echo "---------------------------------------------------------------"
-wget --retry-connrefused --tries=30 "$SHARUN" -O ./quick-sharun
+wget --retry-connrefused --retry-on-http-error=429,500,502,503,504 --tries=30 "$SHARUN" -O ./quick-sharun
 chmod +x ./quick-sharun
 ./quick-sharun /usr/bin/xterm
 

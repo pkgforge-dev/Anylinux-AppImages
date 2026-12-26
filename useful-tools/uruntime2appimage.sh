@@ -47,7 +47,7 @@ _download() {
 	if command -v wget 1>/dev/null; then
 		DOWNLOAD_CMD="wget -qO"
 	elif command -v curl 1>/dev/null; then
-		DOWNLOAD_CMD="curl -Lso"
+		DOWNLOAD_CMD="curl -fLso"
 	else
 		>&2 echo "ERROR: we need wget or curl to download $1"
 		exit 1

@@ -253,7 +253,7 @@ _download() {
 		set -- -qO "$@"
 	elif _is_cmd curl; then
 		DOWNLOAD_CMD="curl"
-		set -- -Lso "$@"
+		set -- -fLso "$@"
 	else
 		_err_msg "ERROR: we need wget or curl to download $1"
 		exit 1
@@ -4560,7 +4560,7 @@ _add_hooks_library() {
 
 	download() {
 	        if   _download_cmd=$(command -v wget); then set -- -O "$@"
-	        elif _download_cmd=$(command -v curl); then set -- -Lo "$@"
+	        elif _download_cmd=$(command -v curl); then set -- -fLo "$@"
 	        else
 	                err_msg "We need 'wget' or 'curl' to download $1"
 	                return 1

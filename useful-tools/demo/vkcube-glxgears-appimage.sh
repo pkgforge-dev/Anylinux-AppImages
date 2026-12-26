@@ -46,7 +46,7 @@ pacman -Syu --noconfirm \
 
 echo "Installing debloated packages..."
 echo "---------------------------------------------------------------"
-wget --retry-connrefused --tries=30 "$EXTRA_PACKAGES" -O ./get-debloated-pkgs.sh
+wget --retry-connrefused --retry-on-http-error=429,500,502,503,504 --tries=30 "$EXTRA_PACKAGES" -O ./get-debloated-pkgs.sh
 chmod +x ./get-debloated-pkgs.sh
 ./get-debloated-pkgs.sh --add-mesa --prefer-nano libdecor-mini
 
@@ -56,14 +56,14 @@ chmod +x ./get-debloated-pkgs.sh
 #	# It hasn't been upstreamed to mesa so we have to build it
 #	echo "Building vulkan-terakan aur package..."
 #	echo "---------------------------------------------------------------"
-#	wget --retry-connrefused --tries=30 "$AUR" -O ./make-aur-package.sh
+#	wget --retry-connrefused --retry-on-http-error=429,500,502,503,504 --tries=30 "$AUR" -O ./make-aur-package.sh
 #	chmod +x ./make-aur-package.sh
 #	./make-aur-package.sh vulkan-terakan-git
 #fi
 
 echo "Bundling AppImage..."
 echo "---------------------------------------------------------------"
-wget --retry-connrefused --tries=30 "$SHARUN" -O ./quick-sharun
+wget --retry-connrefused --retry-on-http-error=429,500,502,503,504 --tries=30 "$SHARUN" -O ./quick-sharun
 chmod +x ./quick-sharun
 ./quick-sharun /usr/bin/vkcube /usr/*/vkmark /usr/bin/glxgears /usr/bin/eglgears*
 

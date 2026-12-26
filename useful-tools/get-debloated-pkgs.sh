@@ -108,7 +108,7 @@ _download() {
 if ! command -v pacman 1>/dev/null; then
 	_error "${0##*/} can only be used on Archlinux like systems!"
 elif command -v wget 1>/dev/null; then
-	DLCMD="wget --retry-connrefused --tries=30 -O"
+	DLCMD="wget --retry-connrefused --retry-on-http-error=429,500,502,503,504 --tries=30 -O"
 elif command -v curl 1>/dev/null; then
 	DLCMD="curl --retry-connrefused --retry 30 -fLo"
 else
