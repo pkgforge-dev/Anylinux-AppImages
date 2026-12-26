@@ -31,13 +31,13 @@ pacman -Syu --noconfirm \
 
 echo "Installing debloated packages..."
 echo "---------------------------------------------------------------"
-wget --retry-connrefused --tries=30 "$EXTRA_PACKAGES" -O ./get-debloated-pkgs.sh
+wget --retry-connrefused --retry-on-http-error=429,500,502,503,504 --tries=30 "$EXTRA_PACKAGES" -O ./get-debloated-pkgs.sh
 chmod +x ./get-debloated-pkgs.sh
 ./get-debloated-pkgs.sh --add-common --prefer-nano gtk2-mini ! gtk3 ! gtk4
 
 echo "Bundling AppImage..."
 echo "---------------------------------------------------------------"
-wget --retry-connrefused --tries=30 "$SHARUN" -O ./quick-sharun
+wget --retry-connrefused --retry-on-http-error=429,500,502,503,504 --tries=30 "$SHARUN" -O ./quick-sharun
 chmod +x ./quick-sharun
 ./quick-sharun /usr/bin/gtk-demo* /usr/share/gtk-2.0/demo
 

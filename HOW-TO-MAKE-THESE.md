@@ -94,7 +94,7 @@ export OUTNAME=myapp-"$ARCH".AppImage
 pacman -Syu --noconfirm base-devel wget myapp
 
 # Download and run quick-sharun
-wget "$SHARUN" -O ./quick-sharun
+wget --retry-connrefused --retry-on-http-error=429,500,502,503,504 --tries=30 "$SHARUN" -O ./quick-sharun
 chmod +x ./quick-sharun
 
 # Bundle the application
@@ -109,7 +109,7 @@ chmod +x ./quick-sharun
 ```shell
 EXTRA_PACKAGES="https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/refs/heads/main/useful-tools/get-debloated-pkgs.sh"
 
-wget "$EXTRA_PACKAGES" -O ./get-debloated-pkgs.sh
+wget --retry-connrefused --retry-on-http-error=429,500,502,503,504 --tries=30 "$EXTRA_PACKAGES" -O ./get-debloated-pkgs.sh
 chmod +x ./get-debloated-pkgs.sh
 
 # Installs a debloated MESA, Vulkan, Qt, GTK, libicudata, and more
