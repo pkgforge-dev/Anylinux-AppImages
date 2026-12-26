@@ -95,11 +95,11 @@ QUICK_SHARUN_SKIP_DEPS_FOR="
 	libqgtk3.so
 "
 
-SHARUN_LINK=${SHARUN_LINK:-https://github.com/pkgforge-dev/Anylinux-sharun/releases/download/3.12.1/sharun+helper-libs-$APPIMAGE_ARCH.tar}
+SHARUN_LINK=${SHARUN_LINK:-https://github.com/pkgforge-dev/Anylinux-sharun/releases/download/3.12.2/sharun+helper-libs-$APPIMAGE_ARCH.tar}
 SHARUN_TARBALL=$TMPDIR/sharun+helper-libs-$APPIMAGE_ARCH.tar
 APPIMAGETOOL_LINK=${APPIMAGETOOL_LINK:-https://github.com/pkgforge-dev/appimagetool/releases/download/0.7.2/appimagetool-full-$APPIMAGE_ARCH-linux}
 APPIMAGETOOL=${APPIMAGETOOL:-$TMPDIR/appimagetool}
-CROSS_LIBC_DLOPEN_LINK=${CROSS_LIBC_DLOPEN_LINK:-https://github.com/pkgforge-dev/cross-libc-dlopen/releases/download/v0.2.13/cross-libc-dlopen-$APPIMAGE_ARCH.tar}
+CROSS_LIBC_DLOPEN_LINK=${CROSS_LIBC_DLOPEN_LINK:-https://github.com/pkgforge-dev/cross-libc-dlopen/releases/download/v0.2.14/cross-libc-dlopen-$APPIMAGE_ARCH.tar}
 CROSS_LIBC_DLOPEN_TARBALL=$TMPDIR/cross-libc-dlopen-$APPIMAGE_ARCH.tar
 ONELF_LINK=${ONELF_LINK:-https://github.com/QaidVoid/onelf/releases/download/0.6.2/onelf-$APPIMAGE_ARCH-linux}
 ONELF=${ONELF:-$TMPDIR/onelf}
@@ -109,34 +109,34 @@ ONELF=${ONELF:-$TMPDIR/onelf}
 case "$APPIMAGE_ARCH" in
 	x86_64)
 		APPIMAGETOOL_SHA=c16d35847f144db8172075f6d123c94c2fc295ac505537bb0b14e31a04299ac4
-		SHARUN_SHA=40c133583e34996f9cfeabccea1760550d2c2520b5465f4e366a3659433f8c97
+		SHARUN_SHA=8a52eef4f5b888ab36e6ce02ac5f846593ae8110df5bdf0f8930e069c9c0e619
 		ONELF_SHA=055810eb9a7df496b8442e6f6d6fc731ab4385154327b34464ae7aae941de17e
-		CROSS_LIBC_DLOPEN_TAR_SHA=86f9211b37ce03f343397a96b79f37ae9f58111a4ad026f9aded32e8d88fa9eb
+		CROSS_LIBC_DLOPEN_TAR_SHA=3753d75f81f97dd941538c39de0f30aed058da515812fc0f0137ffb50272a615
 		;;
 	aarch64)
 		APPIMAGETOOL_SHA=3080da746f048d9cb314ff611e80ec36abef8371a9b096bfa727bf8c4c295dd9
-		SHARUN_SHA=8d964ac6c8a61b1205558ee47e50d2c5814919fbd26ec8c0bab36e04e53fe2e3
+		SHARUN_SHA=c0af10154a682745a1962a009ca4c05598a44aa3b5a7834593ea6e83c6d6c1b1
 		ONELF_SHA=ab194577eb706acc846e99dd69ea77f78dd70f06ab12a4f0f0c25368031c07f2
-		CROSS_LIBC_DLOPEN_TAR_SHA=eb878f52cb98c3f6711607d9b4528a6800625e0e4c04bc28ccba51fd141d1f31
+		CROSS_LIBC_DLOPEN_TAR_SHA=a99e39283eda6f22876c4d0cab3621e9224ae33f5f52ac484699e4681669c0ec
 		;;
 	riscv64)
 		APPIMAGETOOL_SHA=d103c0072559435315e5ab32d7f8811b59fa1d751ed263ac2ad77a87249e4c88
-		SHARUN_SHA=735ef4f6774ebbf2a06434272d842853dab537629ddf6a9a49615a7c2b4c9255
-		CROSS_LIBC_DLOPEN_TAR_SHA=9d7cd73fef04500b0738755fb6b90d01d67d40b6be9978e07bd4f21701e662ba
+		SHARUN_SHA=910bb6c4ee44038cc331a81e7b37b6ba097ee4324650ff6e5bf97ce3f33a08e0
+		CROSS_LIBC_DLOPEN_TAR_SHA=17aaa428ed92ca49eeba207ef4d3d3cf95b8c6165b979c85f6621267861738e1
 		;;
 	ppc64)
 		APPIMAGETOOL_SHA=9237c575cdf01d2f24fb268fc1a35039dee3bd47846995c824aa957d2ac1ed0c
-		SHARUN_SHA=a16530b8fc885bfd1b97b109e9e9fdc6a8224c6f0c310073901ad988625dfd8a
+		SHARUN_SHA=5653c1a5b6370fa6c71c55a7f3b16e5c2f6a5a8442cd3b8fa6b7d0ed1120f9b6
 		;;
 	ppc64le)
 		APPIMAGETOOL_SHA=b7495d1d979dd9672583bf9c2049e6330ef2417e8d70d4b9a388702a6f658797
-		SHARUN_SHA=9a81578b9acf2e5738b0475b0e7be73c90b863383a345d0fc1a2b308e3a16b24
-		CROSS_LIBC_DLOPEN_TAR_SHA=7006c016ba376c5d559bc61f6c824edfa1df8654d8c1171f7933d6b04fd9c4a3
+		SHARUN_SHA=a543784940b4ada50040c5bdd77145e30962ac944ff114540eb6697f91709bdf
+		CROSS_LIBC_DLOPEN_TAR_SHA=e01b7a89fe4953ad847aef1e9594af8ac207d24246d41ec4ca9a9e976b5db96d
 		;;
 	loongarch64)
 		APPIMAGETOOL_SHA=31a32ee60436bdc48fe0a94da15054334f07a72d0123a8b0090b4ed4f2b056dd
-		SHARUN_SHA=7c91893de46d323ba97bb28ca3d5115f5e9e0331a7a2722fc828f34f5af154c8
-		CROSS_LIBC_DLOPEN_TAR_SHA=62ebe004787d6ed0b22c1452785a18cf33f93557ddb58abfb0feb4a3fb1ec0d1
+		SHARUN_SHA=70dbbbb07c49f829babf41388ca151c2c82036c0bc238bbbf4cfbe51f1df3687
+		CROSS_LIBC_DLOPEN_TAR_SHA=4e5142a1ab43caf5e2958a3dca16ea884fe24e2da5792483aa237f077decb606
 		;;
 esac
 
@@ -1437,8 +1437,29 @@ _make_deployment_array() {
 		# for example libcef.so may need to read a icudtl.dat next to it
 		echo 'SHARUN_EXTRA_LIBRARY_PATH=${SHARUN_DIR}/bin:${SHARUN_EXTRA_LIBRARY_PATH}' >> "$APPENV"
 	fi
+	if [ "$DEPLOY_OPENGL" = 1 ] || [ "$DEPLOY_VULKAN" = 1 ] || [ "$USE_HOST_DRIVERS" = 1 ]; then
+		_echo "* Deploying OpenGL dispatchers"
+		set -- "$@" \
+			"$LIB_DIR"/libEGL.so*        \
+			"$LIB_DIR"/libGL.so*         \
+			"$LIB_DIR"/libGLdispatch.so* \
+			"$LIB_DIR"/libGLESv2.so*     \
+			"$LIB_DIR"/libGLX.so*        \
+			"$LIB_DIR"/libOpenGL.so*
+	fi
 	if [ "$DEPLOY_OPENGL" = 1 ] || [ "$DEPLOY_VULKAN" = 1 ]; then
 		DEPLOY_COMMON_LIBS=${DEPLOY_COMMON_LIBS:-1}
+
+		# Deploying always vulkan forces deploying opengl mesa opengl
+		# drivers and gbm, this was done as a fix due to several
+		# "vulkan only" apps that ended up dlopening something opengl
+		# related (specially on Wayland) causing apps to crash as it
+		# would mix libs with the gallium of the host
+		#
+		# TODO: Find if there are vulkan only apps that do not dlopen
+		# gbm,gallium,opengl so we can split this logic properly
+		#
+		_echo "* Deploying Mesa drivers"
 		set -- "$@" \
 			"$LIB_DIR"/dri/*           \
 			"$LIB_DIR"/gbm/*           \
@@ -1451,16 +1472,10 @@ _make_deployment_array() {
 			"$LIB_DIR"/libdrm*.so*     \
 			"$LIB_DIR"/libxcb-dri*.so* \
 			"$LIB_DIR"/libxcb-glx.so*  \
-			"$LIB_DIR"/libgallium*.so*
-		if [ "$DEPLOY_OPENGL" = 1 ]; then
-			_echo "* Deploying OpenGL"
-			set -- "$@" \
-				"$LIB_DIR"/libEGL*.so*   \
-				"$LIB_DIR"/libGLX*.so*   \
-				"$LIB_DIR"/libGL.so*     \
-				"$LIB_DIR"/libOpenGL.so* \
-				"$LIB_DIR"/libGLESv2.so*
-		fi
+			"$LIB_DIR"/libgallium*.so* \
+			"$LIB_DIR"/libEGL_mesa.so* \
+			"$LIB_DIR"/libGLX_mesa.so* \
+			"$LIB_DIR"/libGLX_indirect.so*
 		if [ "$DEPLOY_VULKAN" = 1 ]; then
 			_echo "* Deploying vulkan"
 			for l in "$LIB_DIR"/libvulkan*.so*; do
