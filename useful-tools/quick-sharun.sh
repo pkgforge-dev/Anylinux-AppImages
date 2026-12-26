@@ -3177,15 +3177,16 @@ _add_udev_installer_hook() {
 
 	        # just in case there is something funny there already
 	        _tmp_udev_dir=$RUNTIMEDIR/.anylinux-hooks/udev-rules-${APPDIR##*/}
-	        rm -rf "$_tmp_udev_dir"
-	        mkdir -p "$_tmp_udev_dir"
-	        cp -rv "$_bundled_udev_rules"/* "$_tmp_udev_dir"
+	        rm -rf "$_tmp_udev_dir" || return 1
+	        mkdir -p "$_tmp_udev_dir" || return 1
+	        cp -rv "$_bundled_udev_rules"/* "$_tmp_udev_dir" || return 1
 
 	        run_gui_sudo /bin/sh -c "
 	          mkdir -p /usr/local/lib/udev/rules.d
-	          cp -v '$_tmp_udev_dir'/* /usr/local/lib/udev/rules.d
+	          cp -v '$_tmp_udev_dir'/* /usr/local/lib/udev/rules.d || exit 1
 	          command -v udevadm && udevadm control --reload-rules
-	        "
+	          :
+	        " || return 1
 	        notify "udev rules successfully installed!"
 	}
 
@@ -3193,7 +3194,7 @@ _add_udev_installer_hook() {
 	        _udev_installer_check || return 0
 	        _is_rule_already_installed || return 0
 	        if notify --display-question "$_udev_install_msg"; then
-	                _install_udev
+	                _install_udev || return 1
 	        else
 	                if notify -dq "Do you wish to not see this message again?"; then
 	                        mkdir -p "$CACHEDIR"
