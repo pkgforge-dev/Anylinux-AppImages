@@ -2736,8 +2736,7 @@ _add_fix_namespaces_hook() {
 	_is_userns_possible() {
 	        unshare --help 2>&1 | grep -q -- '--user'
 	        # userns need kernel major 4 or higher
-	        _kernel_ver=$(uname -r)
-	        [ ${_kernel_ver%%.*} -ge 4 ]
+	        [ "${HOST_KERNEL_VERSION%%.*}" -ge 4 ]
 	}
 
 	_check_userns() {
@@ -2883,7 +2882,7 @@ _add_host_libjack_hook() {
 	)
 
 	if [ "$USE_HOST_LIBJACK" = 1 ]; then
-	        HOST_LIBJACK_DIR=${HOST_LIBJACK_DIR:-${TMPDIR:-/tmp}/.hostlibjack}
+	        HOST_LIBJACK_DIR=${HOST_LIBJACK_DIR:-$RUNTIMEDIR/.anylinux-hooks/host-libjack}
 
 	        if _find_host_libjack; then
 	                export SHARUN_EXTRA_LIBRARY_PATH="${HOST_LIBJACK_DIR}${SHARUN_EXTRA_LIBRARY_PATH:+:$SHARUN_EXTRA_LIBRARY_PATH}"
@@ -3173,11 +3172,11 @@ _add_udev_installer_hook() {
 	_install_udev() {
 	        # due to some weird issue I noticed in kubuntu, we do not have
 	        # permission to copy the dir from the FUSE filesystem to /usr/local
-	        # we need to instead copy the dir first to /tmp and then
+	        # we need to instead copy the dir first to a runtime dir and then
 	        # copy it over to /usr/local...
 
 	        # just in case there is something funny there already
-	        _tmp_udev_dir=${TMPDIR:-/tmp}/.tmp-udev-rules-${APPDIR##*/}
+	        _tmp_udev_dir=$RUNTIMEDIR/.anylinux-hooks/udev-rules-${APPDIR##*/}
 	        rm -rf "$_tmp_udev_dir"
 	        mkdir -p "$_tmp_udev_dir"
 	        cp -rv "$_bundled_udev_rules"/* "$_tmp_udev_dir"
@@ -3222,7 +3221,7 @@ _add_vulkan_check_hook() {
 	# On non x86_64 device drivers are all over the place and often they ship with
 	# modifications not upstreamed to mesa, so we need to allow the host vulkan
 
-	_vulkan_hook_dir=${TMPDIR:-/tmp}/.vulkan-hook
+	_vulkan_hook_dir=$RUNTIMEDIR/.anylinux-hooks/vulkan-hook
 
 	[ "$APPIMAGE_ARCH" = 'x86_64' ] || export SHARUN_ALLOW_SYS_VKICD="${SHARUN_ALLOW_SYS_VKICD:-1}"
 
@@ -3374,7 +3373,7 @@ _add_vulkan_check_hook() {
 	fi
 
 	_use_host_mesa() {
-	        SHARUN_MESA_PATH=$TMPDIR/.HOST_MESA
+	        SHARUN_MESA_PATH=$RUNTIMEDIR/.anylinux-hooks/host-mesa
 
 	        if [ ! -d "$SHARUN_MESA_PATH" ]; then
 	                set -- /usr/lib/$APPIMAGE_ARCH-linux-gnu/dri /usr/lib64/dri /usr/lib/dri /run/opengl-driver/lib/dri
@@ -4496,6 +4495,7 @@ _add_hooks_library() {
 	CONFIGDIR=${XDG_CONFIG_HOME:-~/.config}
 	CACHEDIR=${XDG_CACHE_HOME:-~/.cache}
 	STATEDIR=${XDG_STATE_HOME:-~/.local/state}
+	RUNTIMEDIR=${XDG_RUNTIME_DIR:-${TMPDIR:-/tmp}/.anylinux-runtime-$APPIMAGE_UID}
 
 	# always change XDG_CACHE_HOME to our own dedicated location
 	# using the host XDG_CACHE_HOME has been a source of issues

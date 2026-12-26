@@ -65,16 +65,19 @@ Additional hooks can be placed in `$APPDIR/bin` and will be used automatically.
 
 # Variables
 
-* `APPIMAGE_ARCH` - Architecture of the running AppImage, equivalent to the output of `uname -m`, example: `x86_64`.
-* `HOSTPATH`      - The original value of `PATH` before `$APPDIR/bin` is added to `PATH`.
-* `APPDIR`        - The directory where the `AppRun` is located. **We guarantee this variable to be set even when the AppImage is extracted.**
-* `ARG0`          - Equivalent to `ARGV0` in the [AppImage runtime](https://docs.appimage.org/packaging-guide/environment-variables.html#id2). We always unset `ARGV0` because **it causes a ton of issues** [1](https://github.com/AppImage/AppImageKit/issues/852) [2](https://github.com/pkgforge-dev/ghostty-appimage/issues/20).
+* `APPIMAGE_ARCH`       - Architecture of the running AppImage, equivalent to the output of `uname -m`, example: `x86_64`.
+* `APPIMAGE_UID`        - Numeric user ID of the user running the AppImage.
+* `HOSTPATH`            - The original value of `PATH` before `$APPDIR/bin` is added to `PATH`.
+* `APPDIR`              - The directory where the `AppRun` is located. **We guarantee this variable to be set even when the AppImage is extracted.**
+* `ARG0`                - Equivalent to `ARGV0` in the [AppImage runtime](https://docs.appimage.org/packaging-guide/environment-variables.html#id2). We always unset `ARGV0` because **it causes a ton of issues** [1](https://github.com/AppImage/AppImageKit/issues/852) [2](https://github.com/pkgforge-dev/ghostty-appimage/issues/20).
+* `HOST_KERNEL_VERSION` - Running kernel version, formatted as `major.minor.patch`.
 
-* `BINDIR`    - Value of `XDG_BIN_HOME` or if not set; `~/.local/bin`.
-* `DATADIR`   - Value of `XDG_DATA_HOME` or if not set; `~/.local/share`.
-* `CONFIGDIR` - Value of `XDG_CONFIG_HOME` or if not set; `~/.config`.
-* `CACHEDIR`  - Value of `XDG_CACHE_HOME` or if not set; `~/.cache`.
-* `STATEDIR`  - Value of `XDG_STATE_HOME` or if not set; `~/.local/state`.
+* `BINDIR`     - Value of `XDG_BIN_HOME` or if not set; `~/.local/bin`.
+* `DATADIR`    - Value of `XDG_DATA_HOME` or if not set; `~/.local/share`.
+* `CONFIGDIR`  - Value of `XDG_CONFIG_HOME` or if not set; `~/.config`.
+* `CACHEDIR`   - Value of `XDG_CACHE_HOME` or if not set; `~/.cache`.
+* `STATEDIR`   - Value of `XDG_STATE_HOME` or if not set; `~/.local/state`.
+* `RUNTIMEDIR` - Value of `XDG_RUNTIME_DIR`, or `${TMPDIR:-/tmp}/.anylinux-runtime-$APPIMAGE_UID` if not set.
 
 * `HOST_HOME`            - Original value of `HOME` ignoring AppImage portable home mode.
 * `HOST_XDG_CONFIG_HOME` - Original value of `XDG_CONFIG_HOME` ignoring AppImage portable config.

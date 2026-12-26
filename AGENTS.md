@@ -75,7 +75,7 @@ If, after reading all of this, you still need to do something that contradicts t
 
 - Do NOT use `ADD_HOOKS` for your own hooks. It only accepts the hook names built into `quick-sharun` (separator `:`), an unknown name is a hard error. Put your own `*.hook` files in `AppDir/bin`.
 - Do NOT write hooks as standalone programs. They are sourced by `AppRun.sh` under `set -e`, so an `exit` or an unguarded failing command ends the launch.
-- Do NOT recompute paths the hook library already provides: `APPIMAGE_ARCH`, `APPDIR`, `ARG0`, `BINDIR`, `DATADIR`, `CONFIGDIR`, `CACHEDIR`, `STATEDIR`, `HOST_HOME`, `HOSTPATH`. Use `$DATADIR`, not `${XDG_DATA_HOME:-~/.local/share}`.
+- Do NOT recompute paths the hook library already provides: `APPIMAGE_ARCH`, `APPDIR`, `ARG0`, `BINDIR`, `DATADIR`, `CONFIGDIR`, `CACHEDIR`, `STATEDIR`, `RUNTIMEDIR`, `HOST_HOME`, `HOSTPATH`. Use `$DATADIR`, not `${XDG_DATA_HOME:-~/.local/share}`.
 - Do NOT use `ARGV0`. It is unset on purpose, use `ARG0`.
 - Do NOT use `notify-send`/`zenity`/`wget` directly. Use `notify`, `download`, `is_cmd`, `err_msg`, `run_gui_sudo`, these are functions provided by `AppRun.sh`.
 - DO NOT UNDER ANY CIRCUMSTANCE REPLACE `AppRun` FOR YOUR OWN COPY. If you have to change the behaviour of the application pre-launch, use a `.hook` file instead!
