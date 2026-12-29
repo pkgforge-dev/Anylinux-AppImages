@@ -16,7 +16,7 @@ If, after reading all of this, you still need to do something that contradicts t
 
 - Do NOT tell people to deploy on Ubuntu, Fedora or any non Arch distro. Deploy on Arch Linux (or the Arch containers). If you still want to use Ubuntu, use the newest Ubuntu possible and set `USE_HOST_DRIVERS=1`.
 - Do NOT deploy applications that have not been installed to `/usr`. The only exceptions are apps that are not FHS compliant (Chromium/Electron, prebuilt tarballs, Java, etc.), these are extracted or copied to `./AppDir/bin` and deployed with `quick-sharun ./AppDir/bin/*`.
-- Do NOT run `pacman -S`/`-Syu` after `get-debloated-pkgs.sh`. It replaces the debloated packages with the bloated ones. Install packages first, debloated packages last.
+- Do NOT run `pacman -S`/`-Syu` after `get-debloated-pkgs.sh`. It replaces the debloated packages with the bloated ones. Install packages first, debloated packages last, including swaps such as JDK/JRE after building.
 - Do NOT bundle a `libgallium` that links to `libLLVM.so`. `quick-sharun` exits with an error. Use the packages from `archlinux-pkgs-debloated`. Do NOT set `I_WANT_FAT_APPIMAGE=1` to make that error go away.
 - Do NOT ship an AppImage without running `quick-sharun --test ./dist/*.AppImage`. `--test` provides a display through `xvfb-run`. If the test truly cannot pass in CI, leave a comment with the error and why it is disabled and use `--simple-test` instead.
 
@@ -50,6 +50,8 @@ If, after reading all of this, you still need to do something that contradicts t
 - Do NOT expect a directory argument to turn on toolkit detection. Detection reads the libraries an executable links to.
 - Do NOT expect detection from scripts/non-ELF files. `ldd` reports nothing for them (example: a `java` launcher script left `libdl.so` out until `DEPLOY_GLIBC=1` was set).
 - Do NOT pass only the main executable of a non-FHS app. Copy the whole install prefix (for example all of `/opt/app`) to `./AppDir/bin` and pass `./AppDir/bin/*`.
+- Do NOT pass glibc NSS modules (`libnss_mdns*_minimal.so*`, `libnss_myhostname.so*`, `libnss_resolve.so*`, `libnss_nis.so*`, `libnss_compat.so*`, etc.). `anylinux.so` forces NSS to `files`/`dns` and glibc deployment already includes `libnss_dns.so*` and `libnss_files.so*`. Also drop matching `nss-mdns`/`libnss_nis` package deps.
+- Do NOT pass `/usr/lib/libnss*` wildcards; they also match glibc NSS modules. If an app needs Mozilla NSS, pass only the needed libraries explicitly (`libnss3.so*`, `libnssutil3.so*`, etc.).
 - Do NOT pass `/usr/lib/qt6/plugins/platformthemes/libqt6ct.so`. Theme plugins are added automatically.
 
 ## Environment variables
@@ -96,7 +98,8 @@ If, after reading all of this, you still need to do something that contradicts t
 ## Shell scripts around `quick-sharun`
 
 - Scripts are POSIX `sh`. Do NOT use bashisms: arrays, `[[ ]]`, `==`, `${var[@]}`, `$'..'`, `<<<`, process substitution. Use `set -- ... "$@"` for arrays.
-- Indent with tabs, try to keep lines under 80 characters.
+- Indent with tabs. Code may go over 80 columns; only consider splitting lines when they exceed 100 columns or when passing a list of arguments to a command.
+- Existing repo code may contain stale workarounds; verify dependencies against current `quick-sharun.sh`/`Anylinux-sharun` and the actual binary (`readelf`, `objdump`, `strings`) before keeping or removing them.
 - Do NOT parse GitHub JSON with fragile `grep`/`sed` on pretty printed output. Use `sed 's/[()",{} ]/\n/g' | grep -o -m 1 "https.*pattern"` (works pretty or minified) or a real JSON tool (`jq`, `gron.awk`).
 - Do NOT pipe `wget` stderr to a file unless you parse it later.
 - Do NOT silence the `quick-sharun` output with `>/dev/null 2>&1`. The log is needed to troubleshoot.
@@ -108,6 +111,8 @@ If you are packaging an application using the [template repository](https://gith
 
 - Try to keep the diff as minimal as possible, avoid adding comments in code unless absolutely needed, avoid removing existing comments from the template.
 - `get-dependencies.sh` is where you prepare all the dependencies before deployment.
+- When building from source, clone the repo and check out the latest stable tag in `get-dependencies.sh` using the `git clone ... && ( cd ... )` style used by other repos, write the version to `~/version`, and remove `VERSION` from `make-appimage.sh`.
+- Install build outputs into `/usr` with `cp`/`mv`/`mkdir` and `chmod`, not `install` copied from AUR PKGBUILDs.
 - Do NOT download or build stuff in `make-appimage.sh`!
 - Do NOT add code for nightly releases unless you were explicitly requested to do so.
 - See some good examples of the template being used: [1](https://github.com/pkgforge-dev/alacritty-AppImage) [2](https://github.com/pkgforge-dev/Dolphin-emu-AppImage) [3](https://github.com/pkgforge-dev/mpv-AppImage) [4](https://github.com/pkgforge-dev/ChiPass-AppImage) [5](https://github.com/pkgforge-dev/WhatSie-AppImage)
