@@ -2051,6 +2051,7 @@ _lib4bin_collect_strace() {
 				-e '/libsensors/d'   \
 				-e '/libelf\.so/d'   \
 				-e '/libdrm_/d'      \
+				-e '/libdrm\.so/d'   \
 				-e '/libVkLayer/d'   \
 				-e '/libvulkan_/d'   \
 				-e '/libEGL_/d'      \
@@ -3744,12 +3745,14 @@ _deploy_datadirs() {
 					doc         |\
 					dotnet      |\
 					drirc.d     |\
+					emacs       |\
 					et          |\
 					factory     |\
 					file        |\
 					fish        |\
 					fonts       |\
 					fontconfig  |\
+					gettext     |\
 					ghostscript |\
 					git         |\
 					glib-*      |\
@@ -3781,10 +3784,12 @@ _deploy_datadirs() {
 					qt5         |\
 					qt6         |\
 					qt7         |\
+					readline    |\
 					ss          |\
 					swift       |\
 					systemd     |\
 					tabset      |\
+					tc          |\
 					terminfo    |\
 					themes      |\
 					vala        |\
@@ -5075,13 +5080,13 @@ _matches=$TMPDIR/.matches.$$
 if [ "$no_pipewire" = 1 ]; then
 	grep -alF -m 1 libpipewire-0.3.so "$@" "$SHARUN_BIN_DIR"/* > "$_matches" 2>/dev/null || :
 	while IFS= read -r lib; do
-		sed -i -e 's|libpipewire-0.3.so|no-pipewire-kek.so|g' "$lib" || :
+		sed -i -e 's|libpipewire-0.3.so|no-pipewire-kek.so|g' "$(readlink -f "$lib")" || :
 	done < "$_matches"
 fi
 if [ "$no_libdecor" = 1 ]; then
 	grep -alF -m 1 libdecor-0.so "$@" "$SHARUN_BIN_DIR"/* > "$_matches" 2>/dev/null || :
 	while IFS= read -r lib; do
-		sed -i -e 's|libdecor-0.so|fuck-gnome.so|g' "$lib" || :
+		sed -i -e 's|libdecor-0.so|fuck-gnome.so|g' "$(readlink -f "$lib")" || :
 	done < "$_matches"
 fi
 rm -f "$_matches"
