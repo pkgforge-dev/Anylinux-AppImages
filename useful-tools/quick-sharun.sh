@@ -1864,14 +1864,10 @@ _add_helper_libs() {
 	else rm -f "$PRELOAD_DIR"/glycin-fix.so; fi
 	if [ "$GTK_FIX_NONSENSE" = 1 ]; then _echo "* gtk-fix-nonsense.so successfully added!"
 	else rm -f "$PRELOAD_DIR"/gtk-fix-nonsense.so; fi
-	if [ -n "$ANYLINUX_INTERCEPT_EXECVE_PATHS" ]; then
-		if [ -f "$PRELOAD_DIR"/exec-intercept.so ]; then
-			_echo "* exec-intercept.so successfully added!"
-		else
-			_err_msg "WARNING: exec-intercept.so not found in the sharun tarball"
-		fi
-	else
+	if [ -z "$ANYLINUX_INTERCEPT_EXECVE_PATHS" ]; then
 		rm -f "$PRELOAD_DIR"/exec-intercept.so
+	else
+		_echo "* exec-intercept.so successfully added!"
 	fi
 }
 
