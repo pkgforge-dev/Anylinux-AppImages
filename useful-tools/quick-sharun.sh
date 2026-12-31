@@ -387,8 +387,9 @@ _help_msg() {
 	                     Colon-separated directories where the app downloads
 	                     dynamic binaries at runtime (for example
 	                     \$HOME/.local/share/MyApp). Those binaries run through
-	                     sharun with the bundled libraries. Can be added
-	                     directly to .env. Also deploy their dependencies.
+	                     sharun with the bundled libraries so they work on any
+	                     system. Remember to deploy their dependencies too!
+	                     Can be added directly to .env.
 	  ALWAYS_SOFTWARE  Set to 1 to enable. Sets several env variables to make
 	                     applications use software rendering only, use this option
 	                     when you do not want hardware acceleration.
