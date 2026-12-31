@@ -95,7 +95,7 @@ QUICK_SHARUN_SKIP_DEPS_FOR="
 	libqgtk3.so
 "
 
-SHARUN_LINK=${SHARUN_LINK:-https://github.com/pkgforge-dev/Anylinux-sharun/releases/download/3.13.1/sharun+helper-libs-$APPIMAGE_ARCH.tar}
+SHARUN_LINK=${SHARUN_LINK:-https://github.com/pkgforge-dev/Anylinux-sharun/releases/download/3.14.0/sharun+helper-libs-$APPIMAGE_ARCH.tar}
 SHARUN_TARBALL=$TMPDIR/sharun+helper-libs-$APPIMAGE_ARCH.tar
 APPIMAGETOOL_LINK=${APPIMAGETOOL_LINK:-https://github.com/pkgforge-dev/appimagetool/releases/download/0.7.2/appimagetool-full-$APPIMAGE_ARCH-linux}
 APPIMAGETOOL=${APPIMAGETOOL:-$TMPDIR/appimagetool}
@@ -109,33 +109,33 @@ ONELF=${ONELF:-$TMPDIR/onelf}
 case "$APPIMAGE_ARCH" in
 	x86_64)
 		APPIMAGETOOL_SHA=c16d35847f144db8172075f6d123c94c2fc295ac505537bb0b14e31a04299ac4
-		SHARUN_SHA=de39fde70a9aa5550d0f888cb166ef97808208dc58cf240fe6bed7cb5d8b1f2b
+		SHARUN_SHA=ae5d04fac35943ddcfc564c3d418eb7ce781322ac5afa6e98ec96994ad365336
 		ONELF_SHA=055810eb9a7df496b8442e6f6d6fc731ab4385154327b34464ae7aae941de17e
 		CROSS_LIBC_DLOPEN_TAR_SHA=1bbbabc309604b574d11a813e32d9f675022cbfcf41d036511c3aad7a7b6b9e1
 		;;
 	aarch64)
 		APPIMAGETOOL_SHA=3080da746f048d9cb314ff611e80ec36abef8371a9b096bfa727bf8c4c295dd9
-		SHARUN_SHA=b2ed1031d50466f5fc25743d232ae33c45ebc9aadab315b75570e63755143783
+		SHARUN_SHA=f74f3cad52db0f32dab869515cb485f4ca476458081f9cca5e610a7c6f98b47b
 		ONELF_SHA=ab194577eb706acc846e99dd69ea77f78dd70f06ab12a4f0f0c25368031c07f2
 		CROSS_LIBC_DLOPEN_TAR_SHA=4f266356665e2b2234e82617845c86fb5e85c6789219043e77a6c0fc14d88dac
 		;;
 	riscv64)
 		APPIMAGETOOL_SHA=d103c0072559435315e5ab32d7f8811b59fa1d751ed263ac2ad77a87249e4c88
-		SHARUN_SHA=760a670d68cc12b3bc05e1188fbd0bbe70aab783cb13527b876ff73e9c43cc14
+		SHARUN_SHA=3695d95001307516bd2c598a6dd01f29a732f5dd78965e01802a17ac73c4e942
 		CROSS_LIBC_DLOPEN_TAR_SHA=e88efffe11590448e06ab623acbaba43fafeb3d0693decdd4019380717c9f7e3
 		;;
 	ppc64)
 		APPIMAGETOOL_SHA=9237c575cdf01d2f24fb268fc1a35039dee3bd47846995c824aa957d2ac1ed0c
-		SHARUN_SHA=3996332baa181a900ec8635928511627869386aa86dd5b66c623e86d282e95f4
+		SHARUN_SHA=4f4652aa2f90dbc4c81a0be9cecf59b94681dc15b5209c81309094906b1741e8
 		;;
 	ppc64le)
 		APPIMAGETOOL_SHA=b7495d1d979dd9672583bf9c2049e6330ef2417e8d70d4b9a388702a6f658797
-		SHARUN_SHA=d99075977e4d2e66e0a8d5633cc66499bf85f1b2fded35643f94a49e8c8c7c34
+		SHARUN_SHA=418b4ed3e48a4c31ad4417549ebf709e09dee6c9e3a6f4f20a513502436f3e3c
 		CROSS_LIBC_DLOPEN_TAR_SHA=e09f50a128569fe5eeec2e868d7ab9c6a7ace019090533a0e8c1e6fa9af17bf6
 		;;
 	loongarch64)
 		APPIMAGETOOL_SHA=31a32ee60436bdc48fe0a94da15054334f07a72d0123a8b0090b4ed4f2b056dd
-		SHARUN_SHA=82d7f53413929ef19d4b1fc6f78f8e085e3f33d54fc52453fe5a4c6dcfc1995a
+		SHARUN_SHA=c8f7aefe55d4fc602f3e9e57551830020fd46ae6453643947bcc85a374369287
 		CROSS_LIBC_DLOPEN_TAR_SHA=8a622dfbf3c04efed35923fdb83a390f3c1e4677636224829cbe1dc5594de654
 		;;
 esac
@@ -386,9 +386,10 @@ _help_msg() {
 	  ANYLINUX_INTERCEPT_EXECVE_PATHS
 	                     Colon-separated directories where the app downloads
 	                     dynamic binaries at runtime (for example
-	                     \$HOME/.local/share/MyApp). Those binaries run through
-	                     sharun with the bundled libraries so they work on any
-	                     system. Remember to deploy their dependencies too!
+	                     \${XDG_DATA_HOME:-\$HOME/.local/share}/MyApp).
+	                     Those binaries run through sharun with the bundled
+	                     libraries so they work on any system. Remember to
+	                     deploy their dependencies too!
 	  ALWAYS_SOFTWARE  Set to 1 to enable. Sets several env variables to make
 	                     applications use software rendering only, use this option
 	                     when you do not want hardware acceleration.
