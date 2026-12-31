@@ -761,7 +761,8 @@ _simple_test_appimage() {
 	test="$(cat "$log")"
 	case "$test" in
 		*'symbol lookup error'*|\
-		*'error while loading shared libraries'*)
+		*'error while loading shared libraries'*|\
+		*'cannot open shared object file'*)
 			>&2 echo "$test"
 			_err_msg "------------------------------------------------------------"
 			_err_msg "ERROR: '$APP' failed simple test!"
