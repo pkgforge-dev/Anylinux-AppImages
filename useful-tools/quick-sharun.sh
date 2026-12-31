@@ -384,14 +384,11 @@ _help_msg() {
 	                     Useful for applications that will try to dlopen several
 	                     optional dependencies that you do not want to include.
 	  ANYLINUX_INTERCEPT_EXECVE_PATHS
-	                     Colon-separated directories whose 64-bit dynamically
-	                     linked ELF executables should be run through sharun.
-	                     Enables and preloads exec-intercept.so. The value is
-	                     exported from an AppRun hook, so single-quote runtime
-	                     variables, example:
-	                       export ANYLINUX_INTERCEPT_EXECVE_PATHS='\$DATADIR/MyApp'
-	                     Note: also deploy the dependencies of the binaries that
-	                     will be intercepted, not just the app's own binaries.
+	                     Colon-separated directories where the app downloads
+	                     dynamic binaries at runtime (for example
+	                     \$HOME/.local/share/MyApp). Those binaries run through
+	                     sharun with the bundled libraries. Can be added
+	                     directly to .env. Also deploy their dependencies.
 	  ALWAYS_SOFTWARE  Set to 1 to enable. Sets several env variables to make
 	                     applications use software rendering only, use this option
 	                     when you do not want hardware acceleration.
@@ -3653,18 +3650,10 @@ _map_paths() {
 }
 
 _setup_exec_intercept() {
-	intercept_hook=$DST_BIN_DIR/01-intercept-execve.hook
-	if [ -z "$ANYLINUX_INTERCEPT_EXECVE_PATHS" ]; then
-		rm -f "$intercept_hook"
-		return 0
+	if [ -n "$ANYLINUX_INTERCEPT_EXECVE_PATHS" ]; then
+		echo "ANYLINUX_INTERCEPT_EXECVE_PATHS=$ANYLINUX_INTERCEPT_EXECVE_PATHS" >> "$APPENV"
+		_echo "* ANYLINUX_INTERCEPT_EXECVE_PATHS successfully added!"
 	fi
-	{
-		echo '#!/bin/sh'
-		printf 'export ANYLINUX_INTERCEPT_EXECVE_PATHS="%s"\n' "$ANYLINUX_INTERCEPT_EXECVE_PATHS"
-	} > "$intercept_hook"
-	chmod +x "$intercept_hook"
-	_echo "* ANYLINUX_INTERCEPT_EXECVE_PATHS successfully added!"
-	_echo "  Note: deploy the dependencies of the intercepted binaries as well!"
 }
 
 _map_paths_binary_patch() {
