@@ -1864,10 +1864,11 @@ _add_helper_libs() {
 	else rm -f "$PRELOAD_DIR"/glycin-fix.so; fi
 	if [ "$GTK_FIX_NONSENSE" = 1 ]; then _echo "* gtk-fix-nonsense.so successfully added!"
 	else rm -f "$PRELOAD_DIR"/gtk-fix-nonsense.so; fi
-	if [ -z "$ANYLINUX_INTERCEPT_EXECVE_PATHS" ]; then
-		rm -f "$PRELOAD_DIR"/exec-intercept.so
-	else
+	if [ -n "$ANYLINUX_INTERCEPT_EXECVE_PATHS" ]; then
+		echo "ANYLINUX_INTERCEPT_EXECVE_PATHS=$ANYLINUX_INTERCEPT_EXECVE_PATHS" >> "$APPENV"
 		_echo "* exec-intercept.so successfully added!"
+	else
+		rm -f "$PRELOAD_DIR"/exec-intercept.so
 	fi
 }
 
@@ -3645,13 +3646,6 @@ _map_paths() {
 	fi
 }
 
-_setup_exec_intercept() {
-	if [ -n "$ANYLINUX_INTERCEPT_EXECVE_PATHS" ]; then
-		echo "ANYLINUX_INTERCEPT_EXECVE_PATHS=$ANYLINUX_INTERCEPT_EXECVE_PATHS" >> "$APPENV"
-		_echo "* ANYLINUX_INTERCEPT_EXECVE_PATHS successfully added!"
-	fi
-}
-
 _map_paths_binary_patch() {
 	if [ "$PATH_MAPPING_HARDCODED" = 1 ]; then
 		set -- "$SHARUN_BIN_DIR"/*
@@ -5041,7 +5035,6 @@ echo ""
 _check_main_bin
 _map_paths
 _map_paths_binary_patch
-_setup_exec_intercept
 _add_cross_libc_dlopen
 _check_window_class
 _add_gtk_fix_nonsense
