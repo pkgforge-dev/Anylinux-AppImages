@@ -95,7 +95,7 @@ QUICK_SHARUN_SKIP_DEPS_FOR="
 	libqgtk3.so
 "
 
-SHARUN_LINK=${SHARUN_LINK:-https://github.com/pkgforge-dev/Anylinux-sharun/releases/download/3.12.2/sharun+helper-libs-$APPIMAGE_ARCH.tar}
+SHARUN_LINK=${SHARUN_LINK:-https://github.com/pkgforge-dev/Anylinux-sharun/releases/download/3.13.1/sharun+helper-libs-$APPIMAGE_ARCH.tar}
 SHARUN_TARBALL=$TMPDIR/sharun+helper-libs-$APPIMAGE_ARCH.tar
 APPIMAGETOOL_LINK=${APPIMAGETOOL_LINK:-https://github.com/pkgforge-dev/appimagetool/releases/download/0.7.2/appimagetool-full-$APPIMAGE_ARCH-linux}
 APPIMAGETOOL=${APPIMAGETOOL:-$TMPDIR/appimagetool}
@@ -109,33 +109,33 @@ ONELF=${ONELF:-$TMPDIR/onelf}
 case "$APPIMAGE_ARCH" in
 	x86_64)
 		APPIMAGETOOL_SHA=c16d35847f144db8172075f6d123c94c2fc295ac505537bb0b14e31a04299ac4
-		SHARUN_SHA=8a52eef4f5b888ab36e6ce02ac5f846593ae8110df5bdf0f8930e069c9c0e619
+		SHARUN_SHA=de39fde70a9aa5550d0f888cb166ef97808208dc58cf240fe6bed7cb5d8b1f2b
 		ONELF_SHA=055810eb9a7df496b8442e6f6d6fc731ab4385154327b34464ae7aae941de17e
 		CROSS_LIBC_DLOPEN_TAR_SHA=1bbbabc309604b574d11a813e32d9f675022cbfcf41d036511c3aad7a7b6b9e1
 		;;
 	aarch64)
 		APPIMAGETOOL_SHA=3080da746f048d9cb314ff611e80ec36abef8371a9b096bfa727bf8c4c295dd9
-		SHARUN_SHA=c0af10154a682745a1962a009ca4c05598a44aa3b5a7834593ea6e83c6d6c1b1
+		SHARUN_SHA=b2ed1031d50466f5fc25743d232ae33c45ebc9aadab315b75570e63755143783
 		ONELF_SHA=ab194577eb706acc846e99dd69ea77f78dd70f06ab12a4f0f0c25368031c07f2
 		CROSS_LIBC_DLOPEN_TAR_SHA=4f266356665e2b2234e82617845c86fb5e85c6789219043e77a6c0fc14d88dac
 		;;
 	riscv64)
 		APPIMAGETOOL_SHA=d103c0072559435315e5ab32d7f8811b59fa1d751ed263ac2ad77a87249e4c88
-		SHARUN_SHA=910bb6c4ee44038cc331a81e7b37b6ba097ee4324650ff6e5bf97ce3f33a08e0
+		SHARUN_SHA=760a670d68cc12b3bc05e1188fbd0bbe70aab783cb13527b876ff73e9c43cc14
 		CROSS_LIBC_DLOPEN_TAR_SHA=e88efffe11590448e06ab623acbaba43fafeb3d0693decdd4019380717c9f7e3
 		;;
 	ppc64)
 		APPIMAGETOOL_SHA=9237c575cdf01d2f24fb268fc1a35039dee3bd47846995c824aa957d2ac1ed0c
-		SHARUN_SHA=5653c1a5b6370fa6c71c55a7f3b16e5c2f6a5a8442cd3b8fa6b7d0ed1120f9b6
+		SHARUN_SHA=3996332baa181a900ec8635928511627869386aa86dd5b66c623e86d282e95f4
 		;;
 	ppc64le)
 		APPIMAGETOOL_SHA=b7495d1d979dd9672583bf9c2049e6330ef2417e8d70d4b9a388702a6f658797
-		SHARUN_SHA=a543784940b4ada50040c5bdd77145e30962ac944ff114540eb6697f91709bdf
+		SHARUN_SHA=d99075977e4d2e66e0a8d5633cc66499bf85f1b2fded35643f94a49e8c8c7c34
 		CROSS_LIBC_DLOPEN_TAR_SHA=e09f50a128569fe5eeec2e868d7ab9c6a7ace019090533a0e8c1e6fa9af17bf6
 		;;
 	loongarch64)
 		APPIMAGETOOL_SHA=31a32ee60436bdc48fe0a94da15054334f07a72d0123a8b0090b4ed4f2b056dd
-		SHARUN_SHA=70dbbbb07c49f829babf41388ca151c2c82036c0bc238bbbf4cfbe51f1df3687
+		SHARUN_SHA=82d7f53413929ef19d4b1fc6f78f8e085e3f33d54fc52453fe5a4c6dcfc1995a
 		CROSS_LIBC_DLOPEN_TAR_SHA=8a622dfbf3c04efed35923fdb83a390f3c1e4677636224829cbe1dc5594de654
 		;;
 esac
@@ -383,6 +383,15 @@ _help_msg() {
 	                       export ANYLINUX_DO_NOT_LOAD_LIBS='libpipewire-0.3.so*'
 	                     Useful for applications that will try to dlopen several
 	                     optional dependencies that you do not want to include.
+	  ANYLINUX_INTERCEPT_EXECVE_PATHS
+	                     Colon-separated directories whose 64-bit dynamically
+	                     linked ELF executables should be run through sharun.
+	                     Enables and preloads exec-intercept.so. The value is
+	                     exported from an AppRun hook, so single-quote runtime
+	                     variables, example:
+	                       export ANYLINUX_INTERCEPT_EXECVE_PATHS='\$DATADIR/MyApp'
+	                     Note: also deploy the dependencies of the binaries that
+	                     will be intercepted, not just the app's own binaries.
 	  ALWAYS_SOFTWARE  Set to 1 to enable. Sets several env variables to make
 	                     applications use software rendering only, use this option
 	                     when you do not want hardware acceleration.
@@ -1858,6 +1867,15 @@ _add_helper_libs() {
 	else rm -f "$PRELOAD_DIR"/glycin-fix.so; fi
 	if [ "$GTK_FIX_NONSENSE" = 1 ]; then _echo "* gtk-fix-nonsense.so successfully added!"
 	else rm -f "$PRELOAD_DIR"/gtk-fix-nonsense.so; fi
+	if [ -n "$ANYLINUX_INTERCEPT_EXECVE_PATHS" ]; then
+		if [ -f "$PRELOAD_DIR"/exec-intercept.so ]; then
+			_echo "* exec-intercept.so successfully added!"
+		else
+			_err_msg "WARNING: exec-intercept.so not found in the sharun tarball"
+		fi
+	else
+		rm -f "$PRELOAD_DIR"/exec-intercept.so
+	fi
 }
 
 _deploy_libs() {
@@ -3634,6 +3652,21 @@ _map_paths() {
 	fi
 }
 
+_setup_exec_intercept() {
+	intercept_hook=$DST_BIN_DIR/01-intercept-execve.hook
+	if [ -z "$ANYLINUX_INTERCEPT_EXECVE_PATHS" ]; then
+		rm -f "$intercept_hook"
+		return 0
+	fi
+	{
+		echo '#!/bin/sh'
+		printf 'export ANYLINUX_INTERCEPT_EXECVE_PATHS="%s"\n' "$ANYLINUX_INTERCEPT_EXECVE_PATHS"
+	} > "$intercept_hook"
+	chmod +x "$intercept_hook"
+	_echo "* ANYLINUX_INTERCEPT_EXECVE_PATHS successfully added!"
+	_echo "  Note: deploy the dependencies of the intercepted binaries as well!"
+}
+
 _map_paths_binary_patch() {
 	if [ "$PATH_MAPPING_HARDCODED" = 1 ]; then
 		set -- "$SHARUN_BIN_DIR"/*
@@ -5023,6 +5056,7 @@ echo ""
 _check_main_bin
 _map_paths
 _map_paths_binary_patch
+_setup_exec_intercept
 _add_cross_libc_dlopen
 _check_window_class
 _add_gtk_fix_nonsense
