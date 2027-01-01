@@ -113,6 +113,10 @@ If you are packaging an application using the [template repository](https://gith
 - `get-dependencies.sh` is where you prepare all the dependencies before deployment.
 - When building from source, clone the repo and check out the latest stable tag in `get-dependencies.sh` using the `git clone ... && ( cd ... )` style used by other repos, write the version to `~/version`, and remove `VERSION` from `make-appimage.sh`.
 - Install build outputs into `/usr` with `cp`/`mv`/`mkdir` and `chmod`, not `install` copied from AUR PKGBUILDs.
+- Prefix relative paths with `./` (for example `./build/bin/app`, not `build/bin/app`).
+- Do NOT `mkdir -p /usr/bin`, `/usr/lib`, `/usr/share` or other standard `/usr` directories that already exist; only create the specific app directories that need to be added.
+- Do NOT add `base-devel` or `git` to the `pacman` install list in `get-dependencies.sh`; the `anylinux-setup-action` already installs them.
+- Do NOT install every icon size from an upstream project. Install only the largest icon under 110 KiB (normally 512x512, otherwise 256x256) to `/usr/share/pixmaps/<app>.png` to keep the path short and avoid icon theme directory churn, then set `ICON` to that path.
 - Do NOT download or build stuff in `make-appimage.sh`!
 - Do NOT add code for nightly releases unless you were explicitly requested to do so.
 - See some good examples of the template being used: [1](https://github.com/pkgforge-dev/alacritty-AppImage) [2](https://github.com/pkgforge-dev/Dolphin-emu-AppImage) [3](https://github.com/pkgforge-dev/mpv-AppImage) [4](https://github.com/pkgforge-dev/ChiPass-AppImage) [5](https://github.com/pkgforge-dev/WhatSie-AppImage)
