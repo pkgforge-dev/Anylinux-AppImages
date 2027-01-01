@@ -64,6 +64,7 @@ DEPLOY_LOCALE=${DEPLOY_LOCALE:-1}
 DEBLOAT_LOCALE=${DEBLOAT_LOCALE:-1}
 LOCALE_DIR=${LOCALE_DIR:-/usr/share/locale}
 CROSS_LIBC_DLOPEN=${CROSS_LIBC_DLOPEN:-1}
+WITH_ZENITY_RS=${WITH_ZENITY_RS:-0}
 
 STRACE_MODE=${STRACE_MODE:-1}
 STRACE_TIME=${STRACE_TIME:-5}
@@ -103,6 +104,9 @@ CROSS_LIBC_DLOPEN_LINK=${CROSS_LIBC_DLOPEN_LINK:-https://github.com/pkgforge-dev
 CROSS_LIBC_DLOPEN_TARBALL=$TMPDIR/cross-libc-dlopen-$APPIMAGE_ARCH.tar
 ONELF_LINK=${ONELF_LINK:-https://github.com/QaidVoid/onelf/releases/download/0.6.2/onelf-$APPIMAGE_ARCH-linux}
 ONELF=${ONELF:-$TMPDIR/onelf}
+ZENITY_RS_VERSION=0.3.4
+ZENITY_RS_LINK=${ZENITY_RS_LINK:-https://github.com/QaidVoid/zenity-rs/releases/download/v$ZENITY_RS_VERSION/zenity-rs-$APPIMAGE_ARCH-linux}
+ZENITY_RS_BIN=$TMPDIR/zenity-rs-$ZENITY_RS_VERSION-$APPIMAGE_ARCH/zenity
 
 # known sha256 of all the artifacts downloaded by quick-sharun
 # these need to be updated every time the download versions are bumped
@@ -112,31 +116,37 @@ case "$APPIMAGE_ARCH" in
 		SHARUN_SHA=d7ed92c7a78d531d5adaf600752e537d7a1b34dba8a7e26d724ac0b19d238d23
 		ONELF_SHA=055810eb9a7df496b8442e6f6d6fc731ab4385154327b34464ae7aae941de17e
 		CROSS_LIBC_DLOPEN_TAR_SHA=1bbbabc309604b574d11a813e32d9f675022cbfcf41d036511c3aad7a7b6b9e1
+		ZENITY_RS_SHA=704cc020f01bcf9af2fef14542115adc3dd68ddac64b57aecfd1423236d1a779
 		;;
 	aarch64)
 		APPIMAGETOOL_SHA=3080da746f048d9cb314ff611e80ec36abef8371a9b096bfa727bf8c4c295dd9
 		SHARUN_SHA=35be36c8f8f989240c97f8dea553f39667feeb1297a11295427a6d5e33a81cc6
 		ONELF_SHA=ab194577eb706acc846e99dd69ea77f78dd70f06ab12a4f0f0c25368031c07f2
 		CROSS_LIBC_DLOPEN_TAR_SHA=4f266356665e2b2234e82617845c86fb5e85c6789219043e77a6c0fc14d88dac
+		ZENITY_RS_SHA=d83f2706c3758527dffa9c3669ef957d799c879f1d7d963a6e105732f2223c5f
 		;;
 	riscv64)
 		APPIMAGETOOL_SHA=d103c0072559435315e5ab32d7f8811b59fa1d751ed263ac2ad77a87249e4c88
 		SHARUN_SHA=8a24633cf02bd1a08c6b6abaea7c582cb83191aeb2daf04b45ce7a1e778afd98
 		CROSS_LIBC_DLOPEN_TAR_SHA=e88efffe11590448e06ab623acbaba43fafeb3d0693decdd4019380717c9f7e3
+		ZENITY_RS_SHA=0e5601c95c6f9bb9694540c883219062fc37356b09b494b70ad2d0bfcefbfe5c
 		;;
 	ppc64)
 		APPIMAGETOOL_SHA=9237c575cdf01d2f24fb268fc1a35039dee3bd47846995c824aa957d2ac1ed0c
 		SHARUN_SHA=48a550d3c2b8917213870294348ab86b44abb60124528df34e1b110ef2e748a4
+		ZENITY_RS_SHA=886772cd6d3ba3cd92de33c52f00d0ab7c3a98b38479b60f1654d625f2b63575
 		;;
 	ppc64le)
 		APPIMAGETOOL_SHA=b7495d1d979dd9672583bf9c2049e6330ef2417e8d70d4b9a388702a6f658797
 		SHARUN_SHA=1b38aff178a69febbd7de92ae34f12a8f8f8e758d2c4937b935a81965f2486d2
 		CROSS_LIBC_DLOPEN_TAR_SHA=e09f50a128569fe5eeec2e868d7ab9c6a7ace019090533a0e8c1e6fa9af17bf6
+		ZENITY_RS_SHA=56d60a4ee1b4dea148b0ccd04e70fff8c326fca1578ed55d60447b0710242ee7
 		;;
 	loongarch64)
 		APPIMAGETOOL_SHA=31a32ee60436bdc48fe0a94da15054334f07a72d0123a8b0090b4ed4f2b056dd
 		SHARUN_SHA=d721eca86dfedd34ae13d43523ed7a38bef5b51a2f26530aa279036708552c8a
 		CROSS_LIBC_DLOPEN_TAR_SHA=8a622dfbf3c04efed35923fdb83a390f3c1e4677636224829cbe1dc5594de654
+		ZENITY_RS_SHA=e9dbd4dc4e3e9b1041022193455b4656c3dd4b69b8b805599d663fdceee2c06e
 		;;
 esac
 
@@ -399,6 +409,11 @@ _help_msg() {
 	                     host libraries built against a different libc than the
 	                     bundled one. Not supported on ppc64 due to the ELFv1 and
 	                     ELFv2 ABI split, where it is disabled automatically.
+	  WITH_ZENITY_RS   Set to 1 to bundle zenity-rs as zenity. This is used by
+	                   applications that rely on zenity at runtime. zenity-rs is
+	                   a small static drop-in replacement for zenity that supports
+	                   all features from both zenity GTK3 and zenity GTK4,
+	                   including those that were deprecated in the GTK4 version.
 	  USE_HOST_DRIVERS  Set to 1 to ship zero gpu drivers, the drivers
 	                     are instead loaded from the host system at runtime with
 	                     the help of cross-libc-dlopen that allows using the host
@@ -2326,6 +2341,30 @@ _lib4bin_deploy_binaries() {
 		) || exit 1
 	done
 	rm -f "$_seen"
+}
+
+_add_zenity_rs() {
+	if [ "$WITH_ZENITY_RS" != 1 ]; then
+		return 0
+	fi
+
+	if [ -z "$ZENITY_RS_SHA" ]; then
+		_err_msg "ERROR: zenity-rs is not supported on $APPIMAGE_ARCH!"
+		exit 1
+	fi
+
+	if [ ! -x "$ZENITY_RS_BIN" ]; then
+		_echo "Downloading zenity-rs..."
+		mkdir -p "${ZENITY_RS_BIN%/*}"
+		_download "$ZENITY_RS_BIN" "$ZENITY_RS_LINK"
+		chmod +x "$ZENITY_RS_BIN"
+	fi
+	_check_shasum "$ZENITY_RS_BIN" "$ZENITY_RS_SHA"
+
+	_echo "* Adding zenity-rs as zenity..."
+	rm -f "$SHARUN_BIN_DIR"/"${ZENITY_RS_BIN##*/}"
+	_lib4bin_deploy_binaries "$ZENITY_RS_BIN"
+	_check_shasum "$SHARUN_BIN_DIR"/"${ZENITY_RS_BIN##*/}" "$ZENITY_RS_SHA"
 }
 
 _lib4bin_main() {
@@ -4984,6 +5023,7 @@ _echo "------------------------------------------------------------"
 
 _get_sharun
 _add_helper_libs
+_add_zenity_rs
 _deploy_libs "$@"
 _check_always_software
 _handle_bins_scripts
